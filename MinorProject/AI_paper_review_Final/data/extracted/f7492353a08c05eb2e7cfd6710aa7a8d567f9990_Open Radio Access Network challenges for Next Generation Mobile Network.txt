@@ -1,0 +1,631 @@
+HAL Id: hal-03967401
+https://hal.science/hal-03967401v1
+Submitted on 1 Feb 2023
+HAL is a multi-disciplinary open access
+archive for the deposit and dissemination of sci-
+entific research documents, whether they are pub-
+lished or not.
+The documents may come from
+teaching and research institutions in France or
+abroad, or from public or private research centers.
+L’archive ouverte pluridisciplinaire HAL, est
+destinée au dépôt et à la diffusion de documents
+scientifiques de niveau recherche, publiés ou non,
+émanant des établissements d’enseignement et de
+recherche français ou étrangers, des laboratoires
+publics ou privés.
+Open radio access network challenges for next
+generation mobile network
+Nischal Aryal, Emmanuel Bertin, Noel Crespi
+To cite this version:
+Nischal Aryal, Emmanuel Bertin, Noel Crespi. Open radio access network challenges for next genera-
+tion mobile network. 26th Conference on Innovation in Clouds, Internet and Networks and Workshops
+(ICIN), Mar 2023, Paris, France. ￿10.1109/ICIN56760.2023.10073507￿. ￿hal-03967401￿
+
+Open Radio Access Network challenges for Next
+Generation Mobile Network
+1, 2 Nischal Aryal,
+1, 2 Emmanuel Bertin,
+2 Noel Crespi
+1 Orange Innovation, 14000 Caen, France
+2 Samovar, Telecom SudParis, Institut Polytechnique de Paris, 91120 Palaiseau, France
+{Nischal.aryal, Emmanuel.bertin}@orange.com, and noel.crespi@it-sudparis.eu
+Abstract—Due to the tightly-coupled hardware and software
+architecture of existing RAN systems and their non-flexibility,
+disaggregation of software and hardware can bring many un-
+precedented opportunities regarding enabling the entrance of
+multiple small-scale infrastructure providers to enter the RAN
+market, which creates more competitive and innovative RAN
+ecosystem. Moreover, mobile network operators (MNOs) will also
+have the advantage of selecting the services according to their
+network requirements. Open Radio Access Network (O-RAN)
+builds a multi-vendor RAN ecosystem and utilizes openness and
+intelligence to address the complexity of network functionalities,
+increase development agility, and provide more cost-effective
+platforms due to softwarization and the avoidance of dedicated
+hardware. However, O-RAN faces many challenges, such as
+interoperability, convergence, and AI/ML management which still
+need to be addressed before its wide deployment. This paper
+surveys the existing issues in the Open RAN ecosystem and
+explores existing solutions.
+Index Terms—Disaggregation, Open RAN, ORAN, Challenges
+I. INTRODUCTION
+The significant increase in mobile data consumption has
+been attributed to the ability of mobile networks to interact
+with heterogeneous user devices and a wide range of services
+offered by service providers. To meet the increasing user
+demands and to provide improved services, next-generation
+mobile networks are introducing new architectural designs
+and standards to move toward flexible, agile, and disaggre-
+gated system [1]–[3]. Various technologies, such as virtual-
+ization and artificial intelligence, are also being introduced
+in the mobile network that allows network functionalities to
+be implemented on commercially off-the-shelf hardware and
+autonomous handling of demanding network activities. This
+architecture shift enables mobile operators to look for new
+business models to attract more active users and increase
+revenue while limiting capital and operational costs.
+Such a variety of technologies and services require an open
+and versatile Radio Access Network (RAN) [4], [5]. However,
+the existing RAN components are tightly-coupled hardware
+and software units provided and maintained by a limited
+number of vendors. As a result, operators face challenges
+regarding network performance and vendor lock-in. Under
+such situations, it is challenging to achieve an optimized
+network that can meet the real-time requirements of network
+users.
+Several solutions have been proposed to address these limi-
+tations, but Open RAN has been considered the most feasible
+solution for next-generation mobile networks [4], [6]. The two
+main principles of Open RAN are openness and intelligence.
+The RAN functionalities in Open RAN can be disaggregated
+into several components and virtualized into commercial off-
+the-shelf hardware. Open and standardized interfaces allow
+communication among these disaggregated and heterogeneous
+units, promoting a multi-vendor ecosystem. These interfaces
+also allow the integration of data-driven and intelligent closed-
+loop control for RAN, which can handle complex network-
+related tasks such as resource management.
+The Open RAN Alliance [7], a consortium of industry and
+academic institutions, is responsible for defining the architec-
+ture and specifications for the Open RAN system. Open RAN
+implements the 3rd Generation Partnership Project (3GPP)
+functional split [8] to distribute the RAN protocol stack among
+the Central Unit (CU), Distributed Unit (DU), and Radio Unit
+(RU).
+Related Work and contributions: Prior work has focused
+on the evolution of RAN [9], [10], in-depth analysis of
+Open RAN architecture and specifications [4], [10], [11], the
+capabilities and limitations of Open RAN, highlighting the
+technologies to address the limitations [1], and implementation
+of deep learning-based RAN solutions in Open RAN system
+[5]. To the best of our knowledge, this is the first paper to
+propose a taxonomy to classify the current Open RAN prob-
+lems, discuss existing solutions to address these limitations,
+and then present the findings.
+Paper Structure: Section II discusses briefly about Open
+RAN architecture. Section III presents the challenges in the
+Open RAN system and its existing solution. Section IV
+presents the findings of the study highlighting the current po-
+sition of Open RAN for real-world deployment and concludes
+the paper.
+II. BACKGROUND ON OPEN RAN
+Figure 1 represents the general architecture of the Open
+RAN system. It consists of RAN functions and interfaces
+specified by the Open RAN Software Community (ORAN-SC)
+[12]. The architecture contains two groups: the radio group and
+the management group. The radio group consists of Near-Real
+Time RIC (Near-RT RIC), Next Generation RAN (NG-RAN)
+(O-RU, O-DU, O-CU), and ORAN eNodeB (O-eNB) and are
+
+Service Management and 
+Orchestration
+Non-Real Time RIC
+Near-Real Time RIC
+O-CU-CP
+O-CU-UP
+O-DU
+O-RU
+O-eNB
+O-Cloud
+E1
+E2
+F1-U
+F1-C
+Open FH M-
+Plane
+Open FH CUS 
+Plane
+A1
+O1
+O2
+Open FH M-
+Plane
+xApps
+rApps
+Fig. 1. General architecture of Open RAN system showing key functions and
+open interfaces defined by Open RAN Alliance.
+Service
+Management
+Orchestration
+Open RAN Challenges
+Security
+Performance
+Energy 
+Consumption
+QoS
+Resource
+Management
+Intelligence 
+Management
+Confidentiality
+Availability
+Deployment and 
+Operations
+Testbed
+Availability
+Data
+Management
+Fig. 2. Taxonomy to categorize current challenges in Open RAN system.
+responsible for radio communications. The management group
+consists of Service Management and Orchestration (SMO)
+framework and Non-Real Time RIC (Non-RT RIC) and is
+responsible for system performance and management. Open
+RAN Cloud (O-Cloud) is a cloud computing platform that
+hosts the Open RAN functions and software.
+III. CHALLENGES IN OPEN RAN AND EXISTING
+SOLUTIONS
+This section categorizes the existing challenges in Open
+RAN system (Figure 2) into five groups: orchestration, perfor-
+mance, security, development and operations, and standardiza-
+tion.
+A. Orchestration
+The challenges regarding orchestration in Open RAN are
+categorized into service management and intelligence man-
+agement.
+1) Service Management: Due to the multi-vendor ecosys-
+tem, proper deployment and administration of diverse hard-
+ware and software are the primary concerns for Open RAN [2],
+[13]. Although Open RAN Software Community (ORAN-SC)
+has defined standard interfaces for interoperability between
+different vendors, there are still concerns regarding operations,
+administration, and maintenance [14]. Although modulariza-
+tion provides better management of these RAN services [13],
+selecting the ideal location for the RAN modules remains a
+significant challenge [3], [15], [16].
+To address the issue of RAN functionality placement, the
+authors in [17] propose a deep learning-based solution to
+dynamically select an optimal location for network functions
+to achieve better performance. The authors in [2], [18] propose
+resource monitoring techniques based on machine learning
+placed in RICs to determine the ideal location for implement-
+ing RAN services. In [15], the authors propose a distributed
+application called dApps, which can be placed at CU/DU to
+execute real-time data-driven management and control.
+2) Intelligence Management: Intelligence in Open RAN
+helps address the growing complexity of mobile networks due
+to an increase in user demand and data usage by embedding in-
+telligence in network and component levels to handle resource
+management and optimization [6], [19]. However, a challenge
+for the Open RAN system is orchestrating AI/ML models [2].
+There are still concerns about determining the right AI/ML
+model, choosing an appropriate deployment location and re-
+source requirement, and considering the time scale to make
+input available [3], [13], [17], [20]. Another major challenge
+in intelligence management is handling fault prediction (i.e.,
+drifting) of AI/ML results.
+The datatype used for AI/ML model and service require-
+ment heavily influence the placement of AI/ML solutions [3],
+[18]. For achieving low latency and handling user-sensitive
+data, locating AI/ML services near the edge is the better
+option, whereas a centralized location could be better for
+latency-tolerant services [15]. In [2], the authors propose
+OrchestRAN, an intelligent orchestration framework, to select
+the optimal location for the RAN function deployment. To
+address the memory optimization challenges when deploying
+AI/ML-based network solutions, the authors in [20] propose
+removing unused program modules and frameworks during
+the programming phase. The authors in [21] suggest selecting
+appropriate data for training rather than using all the data
+for faster convergence of AI/ML model and accurate results.
+To avoid AI/ML models from giving fault prediction (i.e.,
+drifting), the authors in [22] propose a method for determining
+whether to retrain a model or switch to a new one. They clas-
+sified drifting into four types: sudden, gradual, incremental,
+and reoccurring. A model requires retraining for sudden and
+gradual drift types, while incremental and reoccurring drift
+types require selecting a new model.
+B. Performance
+This section discusses the existing challenges of Open
+RAN regarding performance in three sub-categories: energy
+consumption, resource management, and quality of service.
+1) Energy Consumption:
+The goal of cellular network
+design has always been to provide quality network perfor-
+mance while ignoring energy conservation [23]. As a result,
+the cellular network’s RANs consume more than half of its
+total energy [5]. According to [16], [23], disaggregation of
+network functionalities of Open RAN into various hardware
+and the operation of this hardware results in increased energy
+consumption. Energy efficiency has become a big concern for
+network providers because the amount of energy utilized is
+
+proportionally tied to the operational costs of the network [17],
+[23], [24].
+To address the limitation of energy consumption, the authors
+in [18] suggest turning off features for small cells during high
+network load. Another solution presented by the authors is
+infrastructure sharing which helps to offload additional traffic
+to less congested cells. The authors in [16] propose a similar
+idea by introducing an extra DU with a higher processing
+capacity. According to [25], information sharing among net-
+work functions also helps in increasing energy efficiency. The
+authors deployed sequential multi-agent deep reinforcement
+learning, concurrent multi-agent deep reinforcement learning,
+and team multi-agent deep reinforcement learning to evaluate
+the best solution to achieve optimal network performance
+regarding power and resource allocation. According to [24],
+minimizing energy consumption in Open RAN architecture
+requires the joint selection of optimal DU for network function
+placement and resource block allocation.
+2) Resource Management: The effective allocation and
+utilization of network resources will be one of the main
+challenges for the Open RAN system. In the current cellular
+network, proper management of heterogeneous traffic flow
+concerning network capacity is still an open issue [26]. Open
+RAN networks should adapt to the dynamic resource require-
+ment of the network services and users (e.g., network slicing).
+The growing network traffic also emphasizes the need for an
+intelligent, automated solution.
+RIC applications, particularly xApps, can be used to address
+the challenges of resource management. The authors in [13]
+utilize xApps for implementing resource allocation policies.
+In [18], the authors propose a cell-splitting strategy to reduce
+traffic congestion in a particular cell. The mobile operators
+choose network Key Performance Indicators (KPIs) values to
+determine the cell threshold. In [27], the authors implement
+a resource allocation xApp for allocating resource blocks
+for network slices. Since a network slice can contain sub-
+slices, the intra-slice resource block allocation method helps
+to distribute resource blocks to each sub-slice. The authors in
+[26] suggest a dynamic traffic forecasting scheme to forecast
+future traffic demand in federated O-RAN.
+3) Quality of Service: The Quality of Service (QoS) will
+be a vital element in the Open RAN system, determining
+the system’s performance level regarding user experience.
+Network operations management, proper hardware-software
+selection, and continuous monitoring of app-level services are
+some of the fundamental decisions that contribute to improved
+QoS [28]. One of the challenges in the Open RAN system
+is identifying front-haul open interface (connection between
+O-DU and O-RU) requirements to achieve ultra-low latency
+[29]. Another challenge is the placement of functionalities in
+the network ecosystem [2], [15] and scalability [30] to achieve
+better performance.
+The deployment of network functionalities at the edge of
+the network can help address the traffic congestion at the
+interfaces [2], [15], [31]. The authors in [3] propose using RIC
+applications to analyze and optimize key network performance
+metrics. The authors in [32] utilize power regulation to max-
+imize the overall throughput. The authors in [22] emphasize
+the significance of continuous monitoring of deployed AI/ML
+models to achieve good network services to avoid decrease
+in performance. Roadrunner [33] is an O-RAN-based solution
+designed to improve cell selection in 5G and beyond networks.
+In contrast to the legacy cell selection procedure, which
+prioritizes radio quality and seamless connectivity over high
+data rates, Roadrunner chooses cells that provide the best
+performance rather than just the best radio connectivity, even
+if a candidate cell with better radio connectivity is available.
+C. Security
+The existing challenges of Open RAN regarding security
+are discussed in two sub-categories: confidentiality and avail-
+ability.
+1) Confidentiality: The introduction of RICs enables in-
+telligent solutions in the form of xApps and rApps to handle
+complex network activities. These solutions require substantial
+information from the lower network level, such as DUs, for
+training and accurate prediction. The information generated
+at DU contains user-sensitive information which could get
+exposed when shared with RICs [15]. Moreover, the multi-
+vendor ecosystem of Open RAN might also create confiden-
+tiality challenges when handling such user-sensitive data [34],
+[35].
+Decentralized applications (dApps) [15] can be deployed in
+DU to handle real-time control loops to address the limitation
+of user-sensitive data sharing. The authors in [35] propose an
+intelligent zero trust architecture (i-ZTA) that utilizes AI/ML
+for information security in an untrusted network. The funda-
+mental elements of i-ZTA are the policy enforcement point
+(PEP) and policy decision point (PDP) that utilize intelligence
+to make access decisions.
+2) Availability: Although RAN functionality disaggrega-
+tion could provide numerous technological and performance
+benefits, system availability remains a critical challenge that
+must be addressed [36]. The introduction of open markets
+and interfaces, as well as the virtualization of RAN functions,
+raises security concerns about the hardware and software [37].
+The location of RAN functionalities has a significant impact
+on availability in an Open RAN system. The RIC applications
+may also affect availability. Because xApps and rApps handle
+critical control loops, these applications must be resistant to
+outages [38].
+To address the limitation related to location, the authors
+in [36] propose a Binary Integer Programming (BIP) opti-
+mization model to select deployment location for software
+Open RAN functions in O-Cloud. In [37], the authors propose
+creating backup servers for each virtual RAN function which
+could take over responsibility for the failed server. The authors
+in [38] provide the RIC Fault Tolerant (RFT) framework for
+making the applications fault-tolerant during programming.
+D. Deployment and Operations
+The existing challenges of Open RAN regarding deployment
+and operations are discussed in two sub-categories: testbed
+
+availability and data management.
+1) Testbed Availability: There is a lack of an end-to-end
+testbed for the Open RAN system to implement and test
+various use cases [3], [39]. The ORAN Software Community
+provides individual code bases for Open RAN functionalities
+and interfaces (RICs and SMOs). However, there is no clear
+guidelines for integrating these functionalities with existing
+implementations from other open-source communities such as
+OpenAirInterface, and Magma core.
+The authors in [40] propose Open RAN Gym, a testbed
+with end-to-end design for testing intelligent solutions for
+next-generation Open RAN systems. Open RAN Gym uti-
+lizes srsRAN for software RAN functionality. The srsRAN
+protocol stack is extended with the SCOPE framework [41]
+to add more networking functionalities. It utilizes Colosseum
+[42] as the data factory and ColO-RAN [43] to implement
+Open RAN control architecture. The same authors propose
+a similar approach in [3], but CellOS [44] is utilized for
+extending srsRAN implementation, and Open RAN Software
+Community provides RIC functionalities.
+2) Data Management: Data management will be essential
+for all AI/ML activities in Open RAN system. A key challenge
+lies in storing, categorizing, and selecting the data related to
+RAN according to the use-case requirement. Another chal-
+lenge lies in access to proprietary data owned by the base
+station owners, which is difficult to share due to privacy and
+competition concerns [3], [45]. Furthermore, there is also a
+lack of open-source data for research purposes.
+Colosseum [42] and Arena [46] could be used to extract
+data sets based on real-world network scenarios in order to
+address data availability issues. The works of [2], [3], [40]
+utilize Colosseum to collect data sets for research purposes
+over various timeframes. In [45], [47], the authors propose
+relying on diverse data sources such as access points, cameras,
+and Wi-Fi access points to extract contextual information from
+a specific location. Another option is to work with mobile
+operators to obtain data sets [18].
+IV. LESSONS LEARNED AND FUTURE DIRECTION
+In this section, we summarize lessons learned and future
+directions for adopting Open RAN services for next-generation
+networks (NGNs).
+A. Lessons Learned
+One major challenge in adoption is finding a balance
+between system performance and complexity because a
+high-performance requirement may result in a complicated
+system architecture. On the other hand, a less complex design
+may result in a system with lower performance [9]. Another
+challenge during Open RAN adoption is the convergence
+between third-party services. These services must also be
+highly standard-compliant, interoperable, stable, and secure.
+These functionalities, once deployed, should be resistant to
+vulnerabilities such as system failure, security breaches, and
+policy violations. Another challenge for Open RAN systems
+during adoption is to become more, if not equally, energy-
+efficient as traditional RAN architecture. MNOs and smaller
+service providers should focus on energy efficient technology
+and regularly monitor the hardware and software performance
+indicators for energy optimization.
+In contrast with conventional RAN systems, Open RAN
+systems will have more security challenges in architecture and
+supply chain because of disaggregation, open interfaces, and
+third-party application services. The multi-vendor ecosystem
+could create more security overhead or risks, so it will be
+essential to understand the risks and find the techniques to
+solve them. The Open RAN alliance has a dedicated work
+group to identify the threats and define policies to address
+them. Another challenge in adopting Open RAN in NGNs is
+increasing operational costs due to multi-vendor management
+and maintenance. Although the Open RAN system aims to
+reduce overall RAN costs, operational costs may rise due to
+multi-vendor management and the need for continuous setup
+and main- tenance processes even after deployment. As a
+result, it is critical to continuously monitor the system and look
+for ways to cut costs. Adapting to the changing ecosystem
+of cellular networks can be another challenge to Open RAN
+systems as third-party services need to continuously update
+their services according to network changes.
+B. Future Directions
+Addressing the above mentioned challenges could be a
+step forward in adopting Open RAN in NGNs. For instance,
+Open RAN systems could benefit from continuous integration
+and monitoring culture and test-driven development approach.
+Rural areas can be suitable testing locations because they face
+less risk affecting network performance and user experience
+during testing. Other locations could be indoor deployments
+such as testbeds and Digital Twin [48], which could simulate
+the current network scenario to identify and resolve issues
+before they occur.
+New businesses can enter the cellular market by target-
+ing existing and stable cellular networks to deliver solutions
+and later adapt to future network generation requirements.
+Currently established vendors could provide their expertise to
+new and small scale providers to help expand their services in
+the marketplace.
+REFERENCES
+[1] A. S. Abdalla, P. S. Upadhyaya, V. K. Shah, and V. Marojevic, “Toward
+next generation open radio access networks–what o-ran can and cannot
+do!” IEEE Network, 2022.
+[2] S. D’Oro, L. Bonati, M. Polese, and T. Melodia, “Orchestran: Net-
+work automation through orchestrated intelligence in the open ran,” in
+IEEE INFOCOM 2022-IEEE Conference on Computer Communications.
+IEEE, 2022, pp. 270–279.
+[3] L. Bonati, S. D’Oro, M. Polese, S. Basagni, and T. Melodia, “Intelli-
+gence and learning in o-ran for data-driven nextg cellular networks,”
+IEEE Communications Magazine, vol. 59, no. 10, pp. 21–27, 2021.
+[4] M. Polese, L. Bonati, S. D’Oro, S. Basagni, and T. Melodia, “Un-
+derstanding O-RAN: Architecture, interfaces, algorithms, security, and
+research challenges,” arXiv preprint arXiv:2202.01032, 2022.
+[5] B. Brik, K. Boutiba, and A. Ksentini, “Deep learning for b5g open radio
+access network: Evolution, survey, case studies, and challenges,” IEEE
+Open Journal of the Communications Society, vol. 3, pp. 228–250, 2022.
+
+[6] O-RAN Alliance, “O-RAN towards an open and smart RAN,” 2018.
+[7] O-RAN Working Group 1, “O-RAN architecture description,” May
+2022.
+[8] 3GPP Standard TS.38.401, “NG-RAN: Architecture description (release
+15),” V15.0.0, Tech. Rep., 2017.
+[9] L. Gavrilovska, V. Rakovic, and D. Denkovski, “From cloud ran to open
+ran,” Wireless Personal Communications, vol. 113, no. 3, pp. 1523–1539,
+2020.
+[10] A. Arnaz, J. Lipman, M. Abolhasan, and M. Hiltunen, “Towards inte-
+grating intelligence and programmability in open radio access networks:
+A comprehensive survey,” IEEE Access, 2022.
+[11] S. K. Singh, R. Singh, and B. Kumbhani, “The evolution of radio
+access network towards open-ran: Challenges and opportunities,” in 2020
+IEEE Wireless Communications and Networking Conference Workshops
+(WCNCW).
+IEEE, 2020, pp. 1–6.
+[12] O-RAN Alliance, May 2022. [Online]. Available: https://www.o-ran.org/
+[13] M. Dryja´nski, Ł. Kułacz, and A. Kliks, “Toward modular and flexible
+open ran implementations in 6g networks: Traffic steering use case and
+o-ran xapps,” Sensors, vol. 21, no. 24, p. 8173, 2021.
+[14] T.-H. Wang, Y.-C. Chen, S.-J. Huang, K.-S. Hsu, and C.-H. Hu, “Design
+of a network management system for 5g open ran,” in 2021 22nd Asia-
+Pacific Network Operations and Management Symposium (APNOMS).
+IEEE, 2021, pp. 138–141.
+[15] S. D’Oro, M. Polese, L. Bonati, H. Cheng, and T. Melodia, “dapps:
+Distributed applications for real-time inference and control in o-ran,”
+arXiv preprint arXiv:2203.02370, 2022.
+[16] S. Mollahasani, T. Pamuklu, R. Wilson, and M. Erol-Kantarci, “Energy-
+aware dynamic du selection and nf relocation in o-ran using actor–critic
+learning,” Sensors, vol. 22, no. 13, p. 5029, 2022.
+[17] S. Mollahasani, M. Erol-Kantarci, and R. Wilson, “Dynamic cu-du
+selection for resource allocation in o-ran using actor-critic learning,” in
+2021 IEEE Global Communications Conference (GLOBECOM). IEEE,
+2021, pp. 1–6.
+[18] S. Niknam, A. Roy, H. S. Dhillon, S. Singh, R. Banerji, J. H. Reed,
+N. Saxena, and S. Yoon, “Intelligent o-ran for beyond 5g and 6g wireless
+networks,” arXiv preprint arXiv:2005.08374, 2020.
+[19] P. Li, J. Thomas, X. Wang, A. Khalil, A. Ahmad, R. Inacio, S. Kapoor,
+A. Parekh, A. Doufexi, A. Shojaeifard et al., “Rlops: Development life-
+cycle of reinforcement learning aided open ran,” IEEE Access, 2022.
+[20] H. Lee, J. Cha, D. Kwon, M. Jeong, and I. Park, “Hosting ai/ml
+workflows on o-ran ric platform,” in 2020 IEEE Globecom Workshops
+(GC Wkshps.
+IEEE, 2020, pp. 1–6.
+[21] J. Mart´ın-P´erez, N. Molner, F. Malandrino, C. J. Bernardos, A. de la
+Oliva, and D. Gomez-Barquero, “Choose, not hoard: Information-to-
+model matching for artificial intelligence in o-ran,” arXiv preprint
+arXiv:2208.04229, 2022.
+[22] V. R. Chintapalli, V. Gudepu, K. Kondepu, A. Sgambelluri, A. Franklin,
+B. R. Tamma, P. Castoldi, and L. Valcarenghi, “Wip: Impact of ai/ml
+model adaptation on ran control loop response time,” in 2022 IEEE 23rd
+International Symposium on a World of Wireless, Mobile and Multimedia
+Networks (WoWMoM).
+IEEE, 2022, pp. 181–184.
+[23] J. Wu, Y. Zhang, M. Zukerman, and E. K.-N. Yung, “Energy-efficient
+base-stations sleep-mode techniques in green cellular networks: A sur-
+vey,” IEEE communications surveys & tutorials, vol. 17, no. 2, pp. 803–
+826, 2015.
+[24] T. Pamuklu, S. Mollahasani, and M. Erol-Kantarci, “Energy-efficient and
+delay-guaranteed joint resource allocation and du selection in o-ran,” in
+2021 IEEE 4th 5G World Forum (5GWF).
+IEEE, 2021, pp. 99–104.
+[25] P. E. Iturria-Rivera, H. Zhang, H. Zhou, S. Mollahasani, and M. Erol-
+Kantarci, “Multi-agent team learning in virtualized open radio access
+networks (o-ran),” Sensors, vol. 22, no. 14, p. 5375, 2022.
+[26] A. Perveen, R. Abozariba, M. Patwary, and A. Aneiba, “Dynamic traffic
+forecasting and fuzzy-based optimized admission control in federated
+5g-open ran networks,” Neural Computing and Applications, pp. 1–19,
+2021.
+[27] H. Zhang, H. Zhou, and M. Erol-Kantarci, “Federated deep reinforce-
+ment learning for resource allocation in o-ran slicing,” arXiv preprint
+arXiv:2208.01736, 2022.
+[28] G. Kougioumtzidis, V. Poulkov, Z. D. Zaharis, and P. I. Lazaridis,
+“Intelligent and qoe-aware open radio access networks,” in 2022 3rd
+URSI Atlantic and Asia Pacific Radio Science Meeting (AT-AP-RASC).
+IEEE, 2022, pp. 1–4.
+[29] J. Mongay Batalla, M. Moshin, C. X. Mavromoustakis, K. Wesołowski,
+G. Mastorakis, and K. Krzykowska-Piotrowska, “On deploying the
+internet of energy with 5g open ran technology including beamforming
+mechanism,” Energies, vol. 15, no. 7, p. 2429, 2022.
+[30] L. Giupponi and F. Wilhelmi, “Blockchain-enabled network sharing for
+o-ran in 5g and beyond,” IEEE Network, 2022.
+[31] N. Kazemifard and V. Shah-Mansouri, “Minimum delay function place-
+ment and resource allocation for open ran (o-ran) 5g networks,” Com-
+puter Networks, vol. 188, p. 107809, 2021.
+[32] T. Karamplias, S. T. Spantideas, A. E. Giannopoulos, P. Gkonis, N. Kap-
+salis, and P. Trakadas, “Towards closed-loop automation in 5g open
+ran: Coupling an open-source simulator with xapps,” in 2022 Joint
+European Conference on Networks and Communications & 6G Summit
+(EuCNC/6G Summit).
+IEEE, 2022, pp. 232–237.
+[33] E. Coronado, S. Siddiqui, and R. Riggio, “Roadrunner: O-ran-based
+cell selection in beyond 5g networks,” in NOMS 2022-2022 IEEE/IFIP
+Network Operations and Management Symposium.
+IEEE, 2022, pp.
+1–7.
+[34] O-RAN Security Focus Group, “O-RAN Security threat modeling and
+remediation analysis,” May 2022.
+[35] K. Ramezanpour and J. Jagannath, “Intelligent zero trust architecture for
+5g/6g tactical networks: Principles, challenges, and the role of machine
+learning,” arXiv preprint arXiv:2105.01478, 2021.
+[36] I. Tamim, A. Saci, M. Jammal, and A. Shami, “Downtime-aware o-ran
+vnf deployment strategy for optimized self-healing in the o-cloud,” in
+2021 IEEE Global Communications Conference (GLOBECOM). IEEE,
+2021, pp. 1–6.
+[37] Q. H. Duong, I. Tamim, B. Jaumard, and A. Shami, “A column
+generation algorithm for dedicated-protection o-ran vnf deployment,”
+in 2022 International Wireless Communications and Mobile Computing
+(IWCMC).
+IEEE, 2022, pp. 1206–1211.
+[38] A. Huff, M. Hiltunen, and E. P. Duarte, “Rft: Scalable and fault-
+tolerant microservices for the o-ran control plane,” in 2021 IFIP/IEEE
+International Symposium on Integrated Network Management (IM).
+IEEE, 2021, pp. 402–409.
+[39] D. Johnson, D. Maas, and J. Van Der Merwe, “Nexran: Closed-loop ran
+slicing in powder-a top-to-bottom open-source open-ran use case,” in
+Proceedings of the 15th ACM Workshop on Wireless Network Testbeds,
+Experimental evaluation & CHaracterization, 2022, pp. 17–23.
+[40] L. Bonati, M. Polese, S. D’Oro, S. Basagni, and T. Melodia, “Openran
+gym: An open toolbox for data collection and experimentation with
+ai in o-ran,” in 2022 IEEE Wireless Communications and Networking
+Conference (WCNC).
+IEEE, 2022, pp. 518–523.
+[41] L. Bonati, S. D’Oro, S. Basagni, and T. Melodia, “Scope: An open and
+softwarized prototyping platform for nextg systems,” in Proceedings of
+the 19th Annual International Conference on Mobile Systems, Applica-
+tions, and Services, 2021, pp. 415–426.
+[42] L. Bonati, P. Johari, M. Polese, S. D’Oro, S. Mohanti, M. Tehrani-
+Moayyed, D. Villa, S. Shrivastava, C. Tassie, K. Yoder et al., “Colos-
+seum: Large-scale wireless experimentation through hardware-in-the-
+loop network emulation,” in 2021 IEEE International Symposium on
+Dynamic Spectrum Access Networks (DySPAN).
+IEEE, 2021, pp. 105–
+113.
+[43] M. Polese, L. Bonati, S. D’Oro, S. Basagni, and T. Melodia, “Colo-
+ran: Developing machine learning-based xapps for open ran closed-loop
+control on programmable experimental platforms,” IEEE Transactions
+on Mobile Computing, 2022.
+[44] L. Bonati, S. D’Oro, L. Bertizzolo, E. Demirors, Z. Guan, S. Basagni,
+and T. Melodia, “Cellos: Zero-touch softwarized open cellular net-
+works,” Computer Networks, vol. 180, p. 107380, 2020.
+[45] Ł. Kułacz and A. Kliks, “Dynamic spectrum allocation using multi-
+source context information in openran networks,” Sensors, vol. 22, no. 9,
+p. 3515, 2022.
+[46] L. Bertizzolo, L. Bonati, E. Demirors, A. Al-shawabka, S. DˆaC™Oro,
+F. Restuccia, and T. Melodia, “Arena: A 64-antenna sdr-based ceiling
+grid testing platform for sub-6 ghz 5g-and-beyond radio spectrum
+research,” Computer Networks, vol. 181, p. 107436, 2020.
+[47] L. Baldesi, F. Restuccia, and T. Melodia, “Charm: Nextg spectrum
+sharing through data-driven real-time o-ran dynamic control,” arXiv
+preprint arXiv:2201.06326, 2022.
+[48] M. Grieves and J. Vickers, “Digital twin: Mitigating unpredictable, un-
+desirable emergent behavior in complex systems,” in Transdisciplinary
+perspectives on complex systems.
+Springer, 2017, pp. 85–113.

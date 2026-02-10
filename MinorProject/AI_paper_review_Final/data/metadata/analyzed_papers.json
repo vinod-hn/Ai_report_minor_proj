@@ -1,0 +1,808 @@
+{
+    "total": 3,
+    "success": 3,
+    "failed": 0,
+    "missing_text": 0,
+    "results": [
+        {
+            "paper_id": "95e7076c25b3e6ef4cb02609788b37ee106c65ca",
+            "title": "Using Machine Learning to generate an open-access cropland map from satellite images time series in the Indian Himalayan Region",
+            "year": 2022,
+            "citation_count": 3,
+            "authors": [
+                "Danyang Li",
+                "Joaquín Gajardo",
+                "M. Volpi",
+                "T. Defraeye"
+            ],
+            "sections": {
+                "abstract": "Crop maps are crucial for agricultural monitoring and food management and can additionally support domain-specific applications, such as setting cold supply chain infrastructure in developing countries. Machine learning (ML) models, combined with freely-available satellite imagery, can be used to produce cost-effective and high spatial-resolution crop maps. However, accessing ground truth data for supervised learning is especially challenging in developing countries due to factors such as smallholding and fragmented geography, which often results in a lack of crop type maps or even reliable cropland maps. Our area of interest for this study lies in Himachal Pradesh, India, where we aim at producing an open-access binary cropland map at 10-meter resolution for the Kullu, Shimla, and Mandi districts. To this end, we developed an ML pipeline that relies on Sentinel-2 satellite images time series. We investigated two pixel-based supervised classifiers, support vector machines (SVM) and random forest (RF), which are used to classify per-pixel time series for binary cropland mapping. The ground truth data used for training, validation and testing was manually annotated from a combination of field survey reference points and visual interpretation of very high resolution (VHR) imagery. We trained and validated the models via spatial cross-validation to account for local spatial autocorrelation and selected the RF model due to overall robustness and lower computational cost. We tested the generalization capability of the chosen model at the pixel level by computing the accuracy, recall, precision, and F1- score on hold-out test sets of each district, achieving an average accuracy for the RF (our best model) of 87%. We used this model to generate a cropland map for three districts of Himachal Pradesh, spanning 14,600 km2, which improves the resolution and quality of existing public maps.",
+                "introduction": "Land cover, cropland, and crop type maps can provide crucial information for agricultural and food security analyses and decisions. These maps are also of interest to microscale solar-powered cold storage facilities providers for smallholder farmers and farmer producer organizations. They can help these stakeholders to better decide where to locate their facilities to create the highest impact in preserving the produced crops. Two global open-access products, the Copernicus land cover map of 2015 [1] and the Global Food Security-support Analysis Data (GFSAD) cropland map of 2017 [2], only have coarse 100-meter and 30-meter resolution, respectively. High- resolution remote sensing imagery, such as those provided by the Sentinel-2 twin satellites from the European Space Agency (ESA), provides an interesting alternative for creating cost-effective and more reliable regional land cover and agricultural maps, especially in smallholding regions. Sentinel-2 images are accessible for free in the Copernicus Open Access Hub [3] and cover the entire globe up to 10 m ground sampling distance (GSD) resolution every five days. The high spatial, spectral, and temporal resolution of these images provides a rich data source that allows for better pattern recognition and data mining by models aimed to generate the aforementioned types of maps. ML methods have been successfully applied together with remote sensing imagery on a wide range of agricultural applications, including cropland and crop type classification [4], crop yield estimation [5], and precision agriculture [6], and used to generate thematic maps as a result [1], [2], [7]. The different techniques employed for these applications range from traditional ML models to modern Deep Learning (DL) models, which are reviewed in more detail in the following section. Nevertheless, generalizing these approaches to remote regions in developing countries that are dominated by smallholder farming remains a difficult task, primarily due to the lack of ground truth data necessary for training and validating the models. We aim to help increase smallholders' access to cooling in India by providing cooling service providers with up-to-date information about the regional distribution of agricultural activity. To this purpose, we generate a binary 10 m resolution cropland map for the year 2020, spanning over three districts of Himachal Pradesh, depicted in Figure 1. We developed an end-to-end ML pipeline for the acquisition and processing of raw Sentinel-2 satellite images time series, feature engineering, ML model selection, and its testing and application for inference over a large-scale area. The output map is made openly-available in Google Earth Engine for visualization and download (https://code.earthengine.google.com/2f496bca8eeed758b4e61576428815a9). Additionally, the map is included as a data layer on an open-source web application designed to facilitate the site selection of new cooling rooms (https://yourvcca- maps.users.earthengine.app/view/yourvcca-map-india) [8]. Figure 1. Location of our study area in Himachal Pradesh (in green), India: the districts of Kullu, Mandi, and Shimla (in yellow). Preprint 4",
+                "methods": null,
+                "results": "Cropland model selection We run experiments for both models, following the training procedure described in Section 3.6, and the configurations about data preprocessing and feature engineering described in Sections 3.3 and 3.4, respectively. Table 3 summarizes the cross-validation results for the best RF and the SVM models, respectively. The selected hyper-parameters for each model are listed in Table S2 in Section 11.1 of the Supplementary Material. Both models exhibit good performance, but the SVM slightly outperforms the RF in all metrics. However, the RF is considerably faster than the SVM for making predictions over large-scale regions, therefore we chose it for generating the cropland map over our full study area. Table 3. Cross-validation scores of RF and SVM models for overall accuracy, precision, recall and F1-score. Model / Metric Accuracy Precision Recall F1-score RF 0.862 0.905 0.827 0.860 SVM 0.878 0.926 0.840 0.878 Effects of feature selection We performed an ablation experiment to study the effects of feature selection on the selected RF model. We focused on the group of spatial features only, in order to evaluate the importance of contextual information in a remote smallholding setting. This group of features is by far the largest, and NDVI-derived features are assumed to be always beneficial to tasks involving discrimination of land covers including vegetation. Three scenarios are compared: i) to add spatial features computed on all multi-spectral bands and vegetation indices (referred to as all spatial) as detailed in Section 3.4; ii) to add only the spatial features of the NDVI of surrounding pixels (NDVI spatial); and iii) do not consider any spatial information (no Preprint 12 spatial). Table 4 shows the cross-validation results for each metric in the three scenarios. Adding all the spatial features obtains the best cross-validation score on all metrics except recall. This indicates that including the contextual information is ultimately helpful for identifying the target pixel, but may cause the model to classify croplands as non-croplands compared to the other two cases, thus possibly underestimating the area of croplands. Table 4. Cross-validation scores of the selected RF model for overall accuracy, precision, recall and F1-score for an ablation study on spatial features. Scenario / Metric Accuracy Precision Recall F1-score No spatial 0.854 0.860 0.855 0.855 NDVI spatial 0.852 0.861 0.858 0.854 All spatial 0.862 0.905 0.827 0.860 Feature importance evaluation We inspect the feature importance of the selected RF model by the technique of permutation feature importance. The permutation feature importance is measured for a RF as the decrease in its accuracy when a single feature value is randomly shuffled [32]. We compute the permutation feature importance on the aggregation of the three test sets so that the results can highlight which features contributes the most to the generalization capability of the inspected model. Figure 8 shows the permutation feature importance scores that are greater than 0.001. We can see that the most important feature for the trained random forest model is the NIR mean value of neighboring pixels at the 24th week in 2020 (i.e. middle of summer), with a considerable margin over the other features. Given that leaves show strong reflectance at NIR wavelengths, especially during summer, the surrounding vegetation (or the lack of it) seems to be a discriminative factor. Overall, the NIR band and NDVI spatial features (i.e. the NIR and NDVI mean and standard deviation of the surrounding pixels) are the ones of most relevance for the selected model. Figure 8. Permutation feature importance of final random forest model on the three test sets. The error bars represents one standard deviation. Preprint 13 Cropland model performance We evaluated the performance of the selected cropland model by checking its accuracy, precision, recall, and F1-score, on the three test areas. All the test data has been prepared and preprocessed exactly as the training data (see Figure 2) and the respective full feature vector is computed and given to the RF model. Table 5 shows the results obtained on all metrics for the three test datasets, including their weighted average (i.e. by pixel count). The test results in the Kullu district, exhibits a better performance compared to the other districts, Mandi and Shimla. This can be attributed to the geographical closeness to the training data and can be noted as well given the worse results of Shimla compared to Mandi, which lies closer to Kullu's training region. Nevertheless, the final model reaches an average overall accuracy and F1-score of approximately 87% for the three test sets, which is considered acceptable for the given application [33]. Table 5. Test results for the selected RF model on the three districts for all metrics including their weighted average by pixel count. District / Metric Accuracy Precision Recall F1-score Kullu ",
+                "conclusion": "We successfully built a classification pipeline using machine learning to generate 10 m resolution cropland masks from time series of Sentinel-2 satellite images. We used it to create a binary map for the year 2020 over the districts of Kullu, Mandi and Shimla in Himachal Pradesh, India. We tackled the challenge of limited reliable ground truth data, which is often the case in remote regions in developing countries, and also of spatial autocorrelation, by adopting a spatial cross- validation approach to model selection. We evaluated support vector machine (SVM) and random forest (RF) classifiers, and selected the random forest as a final model given a good accuracy, comparable to SVM, but considerably lower inference time. We additionally performed an ablation study on our feature engineering and also analyzed the feature importance, confirming the relevance of the contextual features in explaining the model's performance for crop classification. We validated the model with three test sets, one on each district of the study area. Overall, our proposed RF approach achieved over 87% performance on accuracy, recall, precision and F1-score's weighted averaged over the three test datasets, demonstrating the model appropriateness for cropland identification in this region. Finally, we present our final cropland map visualizing the elevation of the predicted cropland pixels, in order to facilitate its use when targeting for specific crop species by inspecting for their usual growing altitude range. Our cropland map has a higher spatial resolution (10-meter) than existing cropland maps, such as the Copernicus land cover map (100-meter) and GFSAD (30-meter) cropland map. By means of a qualitative assessment with the aforementioned maps, we show that we provide visually more accurate cropland maps, while having higher spatial accuracy. This is unsurprising, since our pipeline is specialized for the task and trained on local data. Our map is made openly accessible via Google Earth Engine for agricultural organizations, governments, farmer producer groups, and supply-chain stakeholders."
+            },
+            "key_findings": [
+                "we provide visually more accurate cropland maps, while having higher spatial accuracy.",
+                "over 87% performance on accuracy, recall, precision and F1-score's weighted averaged over the three test datasets, demonstrating the model appropriateness for cropland identification in this region."
+            ],
+            "analysis_status": "success",
+            "text_path": "data/extracted\\95e7076c25b3e6ef4cb02609788b37ee106c65ca_Using Machine Learning to generate an open-access cropland map from satellite images time series in the Indian Himalayan Region.txt",
+            "stats": {
+                "characters": 59575,
+                "words": 8454,
+                "sentences": 711,
+                "avg_word_length": 5.22,
+                "avg_sentence_length": 11.89,
+                "type_token_ratio": 0.208,
+                "flesch_reading_ease": 42.7,
+                "flesch_kincaid_grade": 10.26,
+                "top_terms": [
+                    [
+                        "cropland",
+                        74
+                    ],
+                    [
+                        "spatial",
+                        55
+                    ],
+                    [
+                        "features",
+                        53
+                    ],
+                    [
+                        "feature",
+                        45
+                    ],
+                    [
+                        "training",
+                        36
+                    ],
+                    [
+                        "images",
+                        33
+                    ],
+                    [
+                        "pixel",
+                        33
+                    ],
+                    [
+                        "time",
+                        31
+                    ],
+                    [
+                        "validation",
+                        31
+                    ],
+                    [
+                        "remote",
+                        28
+                    ],
+                    [
+                        "temporal",
+                        28
+                    ],
+                    [
+                        "classification",
+                        28
+                    ],
+                    [
+                        "test",
+                        27
+                    ],
+                    [
+                        "resolution",
+                        26
+                    ],
+                    [
+                        "three",
+                        26
+                    ]
+                ],
+                "top_bigrams": [
+                    [
+                        "time series",
+                        19
+                    ],
+                    [
+                        "cross validation",
+                        19
+                    ],
+                    [
+                        "cropland map",
+                        17
+                    ],
+                    [
+                        "remote sens",
+                        17
+                    ],
+                    [
+                        "satellite images",
+                        15
+                    ]
+                ],
+                "top_trigrams": [
+                    [
+                        "remote sens vol",
+                        11
+                    ],
+                    [
+                        "accuracy precision recall",
+                        7
+                    ],
+                    [
+                        "precision recall score",
+                        7
+                    ],
+                    [
+                        "sentinel satellite images",
+                        6
+                    ],
+                    [
+                        "support vector machines",
+                        6
+                    ]
+                ],
+                "noun_phrases": [
+                    "time series",
+                    "cross validation",
+                    "cropland map",
+                    "remote sens",
+                    "satellite images"
+                ]
+            },
+            "domain_terms": [
+                "cropland",
+                "spatial",
+                "features",
+                "feature",
+                "training",
+                "images",
+                "pixel",
+                "time",
+                "validation",
+                "remote"
+            ]
+        },
+        {
+            "paper_id": "eb546a0b7883fbc9a41d8c7218888322fb5dc62d",
+            "title": "NLLG Quarterly arXiv Report 06/23: What are the most influential current AI Papers?",
+            "year": 2023,
+            "citation_count": 5,
+            "authors": [
+                "Steffen Eger",
+                "Christoph Leiter",
+                "Jonas Belouadi",
+                "Ran Zhang",
+                "Aida Kostikova",
+                "Daniil Larionov",
+                "Yanran Chen",
+                "Vivian Fresen"
+            ],
+            "sections": {
+                "abstract": "The rapid growth of information in the field of Generative Artificial Intelligence (AI), par- ticularly in the subfields of Natural Language Processing (NLP) and Machine Learning (ML), presents a significant challenge for researchers and practitioners to keep pace with the latest developments. To address the problem of information overload, this report by the Natural Language Learning Group at Bielefeld University focuses on identifying the most popular pa- pers on arXiv, with a specific emphasis on NLP and ML. The objective is to offer a quick guide to the most relevant and widely discussed research, aiding both newcomers and estab- lished researchers in staying abreast of current trends. In particular, we compile a list of the 40 most popular papers based on normalized citation counts from the first half of 2023. We observe the dominance of papers related to Large Language Models (LLMs) and specifically ChatGPT during the first half of 2023, with the latter showing signs of declining popularity more recently, however. Further, NLP related papers are the most influential (around 60% of top papers) even though there are twice as many ML related papers in our data. Core issues investigated in the most heavily cited papers are: LLM efficiency, evaluation techniques, ethical considerations, embodied agents, and problem-solving with LLMs. Additionally, we examine the characteristics of top papers in comparison to others outside the top-40 list (noticing the top paper’s focus on LLM related issues and higher number of co-authors) and analyze the citation distributions in our dataset, among others.",
+                "introduction": "In an era of ever-accelerating information flow, staying abreast of the overwhelming flood of data and research output is an intimidating task. This holds true especially in the context of the current large public interest (and even hype) surrounding Generative AI, with papers disseminated in ever shorter time intervals. This report, published by the Natural Language Learning Group (https://nl2g.github.io/) at Bielefeld University, aims to alleviate the information overload problem, even if only by a small extent, by identifying the currently most popular papers on the arXiv (https://arxiv.org/), especially focusing on the AI subfields natural language processing (NLP) and machine learning (ML) as some of the most vividly discussed research areas, including in mainstream media. Our intention is to give practitioners, incomers, and users of AI, from related and non-related fields (e.g., the social sciences or digital humanities) a quick guide on the most popular and presumably most relevant papers in order to better and (more) quickly grasp current developments. 1 arXiv:2308.04889v1 [cs.CY] 31 Jul 2023 We place particular emphasis on exploring arXiv,1 given its status as a comprehensive and extremely popular pre-print repository. Notably, arXiv’s expedited publication process provides a distinct advantage over traditional conferences and journals, ensuring that the latest research becomes readily available to the scientific community at a much faster pace. This report is structured as follows. In Section 2, we outline our methodology, which is entirely straightforward: we select papers from arXiv from the first half of the year 2023 and sort them by normalized citation counts. In Section 3, we show and discuss the list of the 40 most popular papers — in terms of normalized citation counts — from our arXiv dataset. In Section 4, we provide an analysis of our arXiv dataset relating to citation distributions, arXiv categories involved, characteristics of top papers, and popularity of ‘hype’ concepts such as ChatGPT and large language models (LLMs) over time. In Section 5, we conclude. Among our key findings are that: (i) NLP, once a niche area of research, is now considerably more influential than ML in terms of the citations it attracts: even though there are twice as many ML papers in our datasets, ∼60% of the most highly cited papers are from NLP; (ii) LLM and ChatGPT related papers have clearly dominated the first half of 2023, but especially ChatGPT is now on the decline; (iii) the efficient open-source model LLaMA from Meta AI is the relatively and absolutely most cited paper in our dataset, leaving behind the larger and properietary ChatGPT and GPT-4. Our code and data is available from https://github.com/NL2G/Quaterly-Arxiv.",
+                "methods": "To identify the most influential papers from the AI subfields NLP and ML, we used the following methodology. Dataset name Size Time period # Primary Categories arxiv-0623 20,843 01/01/2023-06/31/2023 123 arxiv-0623-top40 40 01/01/2023-06/31/2023 5 Table 1: Elementary statistics on our two released datasets. Size is the number of papers in each dataset; the last column gives the number of distinct primary arXiv categories our papers are assigned to. 1. Data Retrieval from arXiv: We collect all papers from 01/01/2023 to 06/31/2023 belong- ing to the arXiv categories cs.CL (computation and language) and cs.LG (machine learning) using a Python arXiv API.2 3 Our retrieval time is July, 29, 2023 (which is important, 1Our report is similar to a ‘conference report’ as a popular form of science communication, e.g., https://www. romanklinger.de/blog-assets/2023-05-12/eacl2023-conf-report.pdf. But instead of focusing on conferences, we focus on arXiv for multiple reasons: among others, (i) in an age of rapid developments, conferences and journals are too slow and often lagging behind recent developments; (ii) as everyone who regularly submits to NLP/ML conferences knows, conferences also suffer from low reviewing quality, with junior and non-expert reviewers abounding. Instead, we focus on citations (even though these are not unproblematic themselves) as a form of large-scale crowd voting. 2ArXiv papers may belong to several categories. We only require that one of the involved categories be one of the two indicated. 3We did not include cs.AI (without cs.LG or cs.CL) but we note that our top-40 list would have looked very 2 because citation counts are constantly in flux). ArXiv papers can be updated anytime; we take the date of the first submission of a paper to arXiv as its publication date. 2. z-score calculation: For each paper, we extract its citation count, as a measure of popularity and arguably importance [1], from Semantic Scholar https://www.semanticscholar.org/. Since papers published at different time points may naturally have different citation counts (e.g., older papers have higher chance of being cited than very novel papers), we calculate a normalized citation count by determining how many standard deviations a paper is above the mean of citations of all papers published in the same week (Sunday-Saturday). This is the so-called z-score of Newman [23]: zt = ct −mean(c(t)) std(c(t)) for a paper published in week t with citation count ct; c(t) is the list of citation counts of all papers published in week t. If a paper lies several standard deviations above the mean (for all papers published in the same week), it can be considered excellent for its class. For example, in a normal distribution, only about 16% of data points lie one standard deviation above the mean value. As will be seen below, our top papers lie at least 9–12 standard deviations above the mean.4 3. Manual Evaluation The published date on arXiv might differ from the actual first publica- tion/release/submission date of a paper, e.g., when the authors upload the paper much later to arXiv. Thus, we conduct a manual evaluation to verify if a paper genuinely appeared the first time as indicated by its arXiv release time stamp. If the paper was available earlier, we remove it from consideration. Steps 1 and 2+3 above result in two distinct datasets that we release with this report. We refer to them as arxiv-0623 and arxiv-0623-top40, respectively. Table 1 gives elementary statistics on each of them. 3 Top N papers Table 2 showcases the top 20 papers extracted according to the methodology described in Section 2. We make several interesting observations: • 13 out of 20 (65%) of papers have cs.CL as their prime arXiv category (note that authors of papers may wish to indicate as many additional categories as they desire). cs.LG is the prime category 3 times, followed by cs.CV (computer vision; 2 times) and cs.CR (cryptography) and cs.AI (1 time each). • The absolute citation counts vary drastically, with 14 as lowest number in our top-20 list for a paper published in very late May (Large Language Models are not Fair Evaluators [30]) and 874 as highest numbers for the LLaMA paper [28] published in late February. The relative citation counts vary from 12 standard deviations above the mean to 28 standard deviations above the mean. similar with our without the cs.AI requirement. In particular, all top-40 papers would have remained the same — also note that many cs.AI papers are still included in our dataset, see below. 4Our approach of identifying top papers in arXiv via the zscore is similar to [11]. 3 No. Title Cat. Link Week Cit z-score 1 LLaMA: Open and Efficient Founda- tion Language Models cs.CL http://arxiv.org/abs/2302. 13971v1 9 874 28.051 2 GPT-4 Technical Report cs.CL http://arxiv.org/abs/2303. 08774v3 11 509 25.382 3 PaLM 2 Technical Report cs.CL http://arxiv.org/abs/2305. 10403v1 20 82 25.182 4 Sparks of Artificial General Intelli- gence: Ea",
+                "results": null,
+                "conclusion": "We have examined arXiv papers related to the categories cs.CL and cs.LG over the first half of 2023. First, we sorted papers according to their normalized citation counts, finding that LLM related papers clearly dominate. Within LLMs, the most popular current issues center around: efficiency, LLM based evaluation, ethical aspects, embodied agents and problem solving with LLMs (only slightly less prominent are multimodal approaches encompassing language and other modalities such as images, with at least 8 papers within the top-40). We have also looked at, among others: (i) what characteristics top papers have relative to papers outside the top-40 list in terms of number of authors and vocabulary, (ii) the distributions of citations in our dataset, and (iii) the popularity of ChatGPT, which ‘caused’ the current hype surrounding LLMs in late 2022, and LLMs over time. We hope that our investigation is beneficial not only to newcomers and outsiders to the field of NLP and ML (of which there are seemingly very many nowadays, given how popular the fields have 11 Figure 3: Wordcloud based on the top-40 papers. become [34]), providing quick links to useful starting literature, but also to established researchers and their doctoral students. In the future, we want to regularly update the current report to see how tastes shift over time, examine our arXiv datasets arxiv-0623 and arxiv-0623-top40 in much more depth, and include further arXiv categories related to AI fields (e.g., cs.CV, stat.ML, cs.AI) into our datasets, among others. Limitations Limitations of our approach include the following. First of all, science tools like SemanticScholar or GoogleScholar make quite a few mistakes in correctly attributing citations. While we did not study this in depth, we note for example that LLaMA (our top paper) has 874 citations according to SemanticScholar (July 29, 2023) but only 710 citations according to GoogleScholar, a relative difference of 164 874 = 18.7%. The paper with fewest citations in our top 20 list [30] has 14 citations (July 29, 2023) according to SemanticScholar but only 9 citations according to GoogleScholar, a relative difference of 5 14 = 35.7%. While we do think that our rankings are relatively reliable, such deviations may naturally bias our selection of papers, assumedly with higher uncertainty for low citation papers. Secondly, focusing particularly on highly cited papers may induce a bias towards these papers similar to that of a self-fulfilling prophecy or preferential attachment. Thirdly, our focus 12 Week 0 2 4 6 8 10 12 01-01/01-07 01-08/01-14 01-15/01-21 01-22/01-28 01-29/02-04 02-05/02-11 02-12/02-18 02-19/02-25 02-26/03-04 03-05/03-11 03-12/03-18 03-19/03-25 03-26/04-01 04-02/04-08 04-09/04-15 04-16/04-22 04-23/04-29 04-30/05-06 05-07/05-13 05-14/05-20 05-21/05-27 05-28/06-03 06-04/06-10 06-11/06-17 06-18/06-24 06-25/07-01 ChatGPT LLMs ChatGPT + LLMs Popularity Figure 4: Popularity of ChatGPT and LLMs (in percentage of papers having the words in their abstracts or titles) over time in our dataset. on weekly citation averages may have unexpected effects: for example, a younger paper with more citations could be ranked below an older paper with fewer citations, for example, if that older paper was published in a week with fewer average citations (e.g., in the early weeks of January where research, and other human activity, is typically less productive, at least in relevant parts of the world, due to preceding holiday activities). Finally, some authors and research groups, potentially more traditional ones, may refrain from submitting their papers to arXiv, despite its otherwise high popularity particularly in the computer science community (see exponential submission growth rates of arXiv submission numbers in the last decades https://info.arxiv.org/help/stats/ 2021_by_area/index.html). Papers from such authors or groups will not be part of our dataset and analysis. Our limitations must be kept in mind when interpreting our results. Acknowledgements The NLLG group gratefully acknowledges support from the Federal Ministry of Education and Research (BMBF) via the interdisciplinary AI research grant “Metrics4NLG”. Steffen Eger is further supported by the DFG Heisenberg grant EG 375/5-1. We thank Andreas “Max Power” R¨uckl´e for thoughtful discussions. 13"
+            },
+            "key_findings": [
+                "the dominance of papers related to Large Language Models (LLMs) and specifically ChatGPT during the first half of 2023, with the latter showing signs of declining popularity more recently, however.",
+                "the dominance of papers related to Large Language Models (LLMs) and specifically\nChatGPT during the first half of 2023, with the latter showing signs of declining popularity\nmore recently, however.",
+                "and discuss the list of the 40 most popular\npapers — in terms of normalized citation counts — from our arXiv dataset."
+            ],
+            "analysis_status": "success",
+            "text_path": "data/extracted\\eb546a0b7883fbc9a41d8c7218888322fb5dc62d_NLLG Quarterly arXiv Report 06_23_ What are the most influential current AI Papers_.txt",
+            "stats": {
+                "characters": 40089,
+                "words": 5643,
+                "sentences": 301,
+                "avg_word_length": 5.03,
+                "avg_sentence_length": 18.75,
+                "type_token_ratio": 0.318,
+                "flesch_reading_ease": 42.71,
+                "flesch_kincaid_grade": 11.96,
+                "top_terms": [
+                    [
+                        "arxiv",
+                        105
+                    ],
+                    [
+                        "papers",
+                        105
+                    ],
+                    [
+                        "language",
+                        43
+                    ],
+                    [
+                        "http",
+                        39
+                    ],
+                    [
+                        "llms",
+                        35
+                    ],
+                    [
+                        "chatgpt",
+                        34
+                    ],
+                    [
+                        "categories",
+                        28
+                    ],
+                    [
+                        "large",
+                        26
+                    ],
+                    [
+                        "citation",
+                        24
+                    ],
+                    [
+                        "citations",
+                        21
+                    ],
+                    [
+                        "dataset",
+                        18
+                    ],
+                    [
+                        "list",
+                        17
+                    ],
+                    [
+                        "time",
+                        17
+                    ],
+                    [
+                        "week",
+                        17
+                    ],
+                    [
+                        "mean",
+                        16
+                    ]
+                ],
+                "top_bigrams": [
+                    [
+                        "arxiv org",
+                        43
+                    ],
+                    [
+                        "org abs",
+                        40
+                    ],
+                    [
+                        "http arxiv",
+                        39
+                    ],
+                    [
+                        "large language",
+                        21
+                    ],
+                    [
+                        "top papers",
+                        20
+                    ]
+                ],
+                "top_trigrams": [
+                    [
+                        "arxiv org abs",
+                        40
+                    ],
+                    [
+                        "http arxiv org",
+                        39
+                    ],
+                    [
+                        "language http arxiv",
+                        7
+                    ],
+                    [
+                        "standard deviations mean",
+                        5
+                    ],
+                    [
+                        "large language http",
+                        5
+                    ]
+                ],
+                "noun_phrases": [
+                    "arxiv org",
+                    "org abs",
+                    "arxiv org abs",
+                    "http arxiv",
+                    "http arxiv org"
+                ]
+            },
+            "domain_terms": [
+                "arxiv",
+                "papers",
+                "language",
+                "http",
+                "llms",
+                "chatgpt",
+                "categories",
+                "large",
+                "citation",
+                "citations"
+            ]
+        },
+        {
+            "paper_id": "f7492353a08c05eb2e7cfd6710aa7a8d567f9990",
+            "title": "Open Radio Access Network challenges for Next Generation Mobile Network",
+            "year": 2023,
+            "citation_count": 17,
+            "authors": [
+                "Nischal Aryal",
+                "E. Bertin",
+                "N. Crespi"
+            ],
+            "sections": {
+                "abstract": null,
+                "introduction": null,
+                "methods": null,
+                "results": null,
+                "conclusion": null
+            },
+            "key_findings": [],
+            "analysis_status": "success",
+            "text_path": "data/extracted\\f7492353a08c05eb2e7cfd6710aa7a8d567f9990_Open Radio Access Network challenges for Next Generation Mobile Network.txt",
+            "stats": {
+                "characters": 32553,
+                "words": 4653,
+                "sentences": 486,
+                "avg_word_length": 5.33,
+                "avg_sentence_length": 9.57,
+                "type_token_ratio": 0.268,
+                "flesch_reading_ease": 38.75,
+                "flesch_kincaid_grade": 10.23,
+                "top_terms": [
+                    [
+                        "open",
+                        102
+                    ],
+                    [
+                        "network",
+                        64
+                    ],
+                    [
+                        "ieee",
+                        35
+                    ],
+                    [
+                        "management",
+                        32
+                    ],
+                    [
+                        "networks",
+                        29
+                    ],
+                    [
+                        "challenges",
+                        26
+                    ],
+                    [
+                        "system",
+                        25
+                    ],
+                    [
+                        "authors",
+                        25
+                    ],
+                    [
+                        "radio",
+                        20
+                    ],
+                    [
+                        "access",
+                        19
+                    ],
+                    [
+                        "services",
+                        19
+                    ],
+                    [
+                        "performance",
+                        19
+                    ],
+                    [
+                        "resource",
+                        19
+                    ],
+                    [
+                        "energy",
+                        18
+                    ],
+                    [
+                        "mobile",
+                        17
+                    ]
+                ],
+                "top_bigrams": [
+                    [
+                        "open ran",
+                        73
+                    ],
+                    [
+                        "ran system",
+                        15
+                    ],
+                    [
+                        "radio access",
+                        11
+                    ],
+                    [
+                        "open radio",
+                        9
+                    ],
+                    [
+                        "real time",
+                        9
+                    ]
+                ],
+                "top_trigrams": [
+                    [
+                        "open ran system",
+                        15
+                    ],
+                    [
+                        "open radio access",
+                        9
+                    ],
+                    [
+                        "challenges open ran",
+                        9
+                    ],
+                    [
+                        "radio access network",
+                        7
+                    ],
+                    [
+                        "arxiv preprint arxiv",
+                        7
+                    ]
+                ],
+                "noun_phrases": [
+                    "open ran",
+                    "ran system",
+                    "open ran system",
+                    "radio access",
+                    "open radio"
+                ]
+            },
+            "domain_terms": [
+                "open",
+                "network",
+                "ieee",
+                "management",
+                "networks",
+                "challenges",
+                "system",
+                "authors",
+                "radio",
+                "access"
+            ]
+        }
+    ],
+    "cross_paper_analysis": {
+        "papers_analyzed": 3,
+        "common_themes": {
+            "common_terms": [
+                [
+                    "arxiv",
+                    105
+                ],
+                [
+                    "papers",
+                    105
+                ],
+                [
+                    "open",
+                    102
+                ],
+                [
+                    "cropland",
+                    74
+                ],
+                [
+                    "network",
+                    64
+                ],
+                [
+                    "spatial",
+                    55
+                ],
+                [
+                    "features",
+                    53
+                ],
+                [
+                    "time",
+                    48
+                ],
+                [
+                    "feature",
+                    45
+                ],
+                [
+                    "language",
+                    43
+                ],
+                [
+                    "http",
+                    39
+                ],
+                [
+                    "training",
+                    36
+                ],
+                [
+                    "llms",
+                    35
+                ],
+                [
+                    "ieee",
+                    35
+                ],
+                [
+                    "chatgpt",
+                    34
+                ],
+                [
+                    "images",
+                    33
+                ],
+                [
+                    "pixel",
+                    33
+                ],
+                [
+                    "management",
+                    32
+                ],
+                [
+                    "validation",
+                    31
+                ],
+                [
+                    "networks",
+                    29
+                ]
+            ],
+            "common_phrases": [
+                [
+                    "open ran",
+                    73
+                ],
+                [
+                    "arxiv org",
+                    43
+                ],
+                [
+                    "org abs",
+                    40
+                ],
+                [
+                    "arxiv org abs",
+                    40
+                ],
+                [
+                    "http arxiv",
+                    39
+                ],
+                [
+                    "http arxiv org",
+                    39
+                ],
+                [
+                    "large language",
+                    21
+                ],
+                [
+                    "top papers",
+                    20
+                ],
+                [
+                    "time series",
+                    19
+                ],
+                [
+                    "cross validation",
+                    19
+                ],
+                [
+                    "cropland map",
+                    17
+                ],
+                [
+                    "remote sens",
+                    17
+                ],
+                [
+                    "satellite images",
+                    15
+                ],
+                [
+                    "ran system",
+                    15
+                ],
+                [
+                    "open ran system",
+                    15
+                ]
+            ],
+            "methodology_terms": [
+                [
+                    "network",
+                    64
+                ],
+                [
+                    "feature",
+                    45
+                ],
+                [
+                    "training",
+                    36
+                ],
+                [
+                    "classification",
+                    28
+                ],
+                [
+                    "dataset",
+                    18
+                ]
+            ],
+            "theme_coverage": 44
+        },
+        "methodology_comparison": {
+            "papers": [
+                {
+                    "paper_id": "95e7076c25b3e6ef4cb02609788b37ee106c65ca",
+                    "title": "Using Machine Learning to generate an open-access cropland map from satellite images time series in the Indian Himalayan Region",
+                    "has_methods_section": false,
+                    "methods_length": 0,
+                    "uses_deep_learning": false,
+                    "uses_transformer": false,
+                    "uses_cnn": false,
+                    "uses_rnn": false,
+                    "is_supervised": false,
+                    "is_unsupervised": false,
+                    "uses_pretrained": false
+                },
+                {
+                    "paper_id": "eb546a0b7883fbc9a41d8c7218888322fb5dc62d",
+                    "title": "NLLG Quarterly arXiv Report 06/23: What are the most influential current AI Papers?",
+                    "has_methods_section": true,
+                    "methods_length": 5000,
+                    "uses_deep_learning": false,
+                    "uses_transformer": true,
+                    "uses_cnn": false,
+                    "uses_rnn": false,
+                    "is_supervised": false,
+                    "is_unsupervised": false,
+                    "uses_pretrained": false
+                },
+                {
+                    "paper_id": "f7492353a08c05eb2e7cfd6710aa7a8d567f9990",
+                    "title": "Open Radio Access Network challenges for Next Generation Mobile Network",
+                    "has_methods_section": false,
+                    "methods_length": 0,
+                    "uses_deep_learning": false,
+                    "uses_transformer": false,
+                    "uses_cnn": false,
+                    "uses_rnn": false,
+                    "is_supervised": false,
+                    "is_unsupervised": false,
+                    "uses_pretrained": false
+                }
+            ],
+            "summary": {
+                "total_papers": 3,
+                "with_methods_section": 1,
+                "using_deep_learning": 0,
+                "using_transformer": 1,
+                "using_cnn": 0,
+                "using_rnn": 0,
+                "using_pretrained": 0
+            }
+        },
+        "findings_synthesis": {
+            "total_findings": 5,
+            "findings_by_paper": {
+                "95e7076c25b3e6ef4cb02609788b37ee106c65ca": {
+                    "title": "Using Machine Learning to generate an open-access cropland map from satellite images time series in the Indian Himalayan Region",
+                    "findings": [
+                        "we provide visually more accurate cropland maps, while having higher spatial accuracy.",
+                        "over 87% performance on accuracy, recall, precision and F1-score's weighted averaged over the three test datasets, demonstrating the model appropriateness for cropland identification in this region."
+                    ],
+                    "count": 2
+                },
+                "eb546a0b7883fbc9a41d8c7218888322fb5dc62d": {
+                    "title": "NLLG Quarterly arXiv Report 06/23: What are the most influential current AI Papers?",
+                    "findings": [
+                        "the dominance of papers related to Large Language Models (LLMs) and specifically ChatGPT during the first half of 2023, with the latter showing signs of declining popularity more recently, however.",
+                        "the dominance of papers related to Large Language Models (LLMs) and specifically\nChatGPT during the first half of 2023, with the latter showing signs of declining popularity\nmore recently, however.",
+                        "and discuss the list of the 40 most popular\npapers — in terms of normalized citation counts — from our arXiv dataset."
+                    ],
+                    "count": 3
+                },
+                "f7492353a08c05eb2e7cfd6710aa7a8d567f9990": {
+                    "title": "Open Radio Access Network challenges for Next Generation Mobile Network",
+                    "findings": [],
+                    "count": 0
+                }
+            },
+            "performance_findings": [
+                {
+                    "paper_id": "95e7076c25b3e6ef4cb02609788b37ee106c65ca",
+                    "paper_title": "Using Machine Learning to generate an open-access cropland map from satellite images time series in the Indian Himalayan Region",
+                    "finding": "we provide visually more accurate cropland maps, while having higher spatial accuracy."
+                },
+                {
+                    "paper_id": "95e7076c25b3e6ef4cb02609788b37ee106c65ca",
+                    "paper_title": "Using Machine Learning to generate an open-access cropland map from satellite images time series in the Indian Himalayan Region",
+                    "finding": "over 87% performance on accuracy, recall, precision and F1-score's weighted averaged over the three test datasets, demonstrating the model appropriateness for cropland identification in this region."
+                }
+            ],
+            "methodology_findings": [
+                {
+                    "paper_id": "eb546a0b7883fbc9a41d8c7218888322fb5dc62d",
+                    "paper_title": "NLLG Quarterly arXiv Report 06/23: What are the most influential current AI Papers?",
+                    "finding": "the dominance of papers related to Large Language Models (LLMs) and specifically ChatGPT during the first half of 2023, with the latter showing signs of declining popularity more recently, however."
+                },
+                {
+                    "paper_id": "eb546a0b7883fbc9a41d8c7218888322fb5dc62d",
+                    "paper_title": "NLLG Quarterly arXiv Report 06/23: What are the most influential current AI Papers?",
+                    "finding": "the dominance of papers related to Large Language Models (LLMs) and specifically\nChatGPT during the first half of 2023, with the latter showing signs of declining popularity\nmore recently, however."
+                }
+            ],
+            "contribution_findings": [],
+            "all_findings": [
+                {
+                    "paper_id": "95e7076c25b3e6ef4cb02609788b37ee106c65ca",
+                    "paper_title": "Using Machine Learning to generate an open-access cropland map from satellite images time series in the Indian Himalayan Region",
+                    "finding": "we provide visually more accurate cropland maps, while having higher spatial accuracy."
+                },
+                {
+                    "paper_id": "95e7076c25b3e6ef4cb02609788b37ee106c65ca",
+                    "paper_title": "Using Machine Learning to generate an open-access cropland map from satellite images time series in the Indian Himalayan Region",
+                    "finding": "over 87% performance on accuracy, recall, precision and F1-score's weighted averaged over the three test datasets, demonstrating the model appropriateness for cropland identification in this region."
+                },
+                {
+                    "paper_id": "eb546a0b7883fbc9a41d8c7218888322fb5dc62d",
+                    "paper_title": "NLLG Quarterly arXiv Report 06/23: What are the most influential current AI Papers?",
+                    "finding": "the dominance of papers related to Large Language Models (LLMs) and specifically ChatGPT during the first half of 2023, with the latter showing signs of declining popularity more recently, however."
+                },
+                {
+                    "paper_id": "eb546a0b7883fbc9a41d8c7218888322fb5dc62d",
+                    "paper_title": "NLLG Quarterly arXiv Report 06/23: What are the most influential current AI Papers?",
+                    "finding": "the dominance of papers related to Large Language Models (LLMs) and specifically\nChatGPT during the first half of 2023, with the latter showing signs of declining popularity\nmore recently, however."
+                },
+                {
+                    "paper_id": "eb546a0b7883fbc9a41d8c7218888322fb5dc62d",
+                    "paper_title": "NLLG Quarterly arXiv Report 06/23: What are the most influential current AI Papers?",
+                    "finding": "and discuss the list of the 40 most popular\npapers — in terms of normalized citation counts — from our arXiv dataset."
+                }
+            ]
+        },
+        "research_gaps": [
+            "From 'NLLG Quarterly arXiv Report 06/23: What ...': limitations limitations of our approach include the following.",
+            "From 'NLLG Quarterly arXiv Report 06/23: What ...': our limitations must be kept in mind when interpreting our results.",
+            "Potential gap: Limited exploration of transformer-based approaches in this domain.",
+            "Potential gap: Transfer learning and pretrained models underutilized."
+        ],
+        "temporal_distribution": {
+            "2022": 1,
+            "2023": 2
+        },
+        "citation_statistics": {
+            "average": 8.3,
+            "max": 17,
+            "min": 3,
+            "total": 25
+        }
+    }
+}

@@ -1,0 +1,516 @@
+{
+    "topic": "Ml",
+    "timestamp": "2026-02-08T10:39:05.076668",
+    "papers_found": 50,
+    "papers_with_pdf": 13,
+    "papers": [
+        {
+            "title": "Using Machine Learning to generate an open-access cropland map from satellite images time series in the Indian Himalayan Region",
+            "abstract": "Crop maps are crucial for agricultural monitoring and food management and can additionally support domain-specific applications, such as setting cold supply chain infrastructure in developing countries. Machine learning (ML) models, combined with freely-available satellite imagery, can be used to produce cost-effective and high spatial-resolution crop maps. However, accessing ground truth data for supervised learning is especially challenging in developing countries due to factors such as smallholding and fragmented geography, which often results in a lack of crop type maps or even reliable cropland maps. Our area of interest for this study lies in Himachal Pradesh, India, where we aim at producing an open-access binary cropland map at 10-meter resolution for the Kullu, Shimla, and Mandi districts. To this end, we developed an ML pipeline that relies on Sentinel-2 satellite images time series. We investigated two pixel-based supervised classifiers, support vector machines (SVM) and random forest (RF), which are used to classify per-pixel time series for binary cropland mapping. The ground truth data used for training, validation and testing was manually annotated from a combination of field survey reference points and visual interpretation of very high resolution (VHR) imagery. We trained and validated the models via spatial cross-validation to account for local spatial autocorrelation and selected the RF model due to overall robustness and lower computational cost. We tested the generalization capability of the chosen model at the pixel level by computing the accuracy, recall, precision, and F1-score on hold-out test sets of each district, achieving an average accuracy for the RF (our best model) of 87%. We used this model to generate a cropland map for three districts of Himachal Pradesh, spanning 14,600 km2, which improves the resolution and quality of existing public maps.",
+            "authors": [
+                "Danyang Li",
+                "Joaquín Gajardo",
+                "M. Volpi",
+                "T. Defraeye"
+            ],
+            "year": 2022,
+            "citation_count": 3,
+            "influential_citation_count": 0,
+            "paper_id": "95e7076c25b3e6ef4cb02609788b37ee106c65ca",
+            "url": "https://www.semanticscholar.org/paper/95e7076c25b3e6ef4cb02609788b37ee106c65ca",
+            "pdf_url": "http://arxiv.org/pdf/2203.14673",
+            "publication_date": "2022-03-28T00:00:00",
+            "venue": "Remote Sensing Applications Society and Environment",
+            "publication_types": [
+                "JournalArticle",
+                "Review"
+            ],
+            "external_ids": {
+                "DBLP": "journals/corr/abs-2203-14673",
+                "ArXiv": "2203.14673",
+                "DOI": "10.48550/arXiv.2203.14673",
+                "CorpusId": 247762376
+            },
+            "pdf_available": true,
+            "ranking_score": 0.5382,
+            "score_breakdown": {
+                "relevance": 0.5,
+                "recency": 0.64,
+                "citations": 0.2007,
+                "author_score": 0.6,
+                "pdf_available": 1.0,
+                "total": 0.5382
+            },
+            "rank": 12
+        },
+        {
+            "title": "NLLG Quarterly arXiv Report 06/23: What are the most influential current AI Papers?",
+            "abstract": "The rapid growth of information in the field of Generative Artificial Intelligence (AI), particularly in the subfields of Natural Language Processing (NLP) and Machine Learning (ML), presents a significant challenge for researchers and practitioners to keep pace with the latest developments. To address the problem of information overload, this report by the Natural Language Learning Group at Bielefeld University focuses on identifying the most popular papers on arXiv, with a specific emphasis on NLP and ML. The objective is to offer a quick guide to the most relevant and widely discussed research, aiding both newcomers and established researchers in staying abreast of current trends. In particular, we compile a list of the 40 most popular papers based on normalized citation counts from the first half of 2023. We observe the dominance of papers related to Large Language Models (LLMs) and specifically ChatGPT during the first half of 2023, with the latter showing signs of declining popularity more recently, however. Further, NLP related papers are the most influential (around 60\\% of top papers) even though there are twice as many ML related papers in our data. Core issues investigated in the most heavily cited papers are: LLM efficiency, evaluation techniques, ethical considerations, embodied agents, and problem-solving with LLMs. Additionally, we examine the characteristics of top papers in comparison to others outside the top-40 list (noticing the top paper's focus on LLM related issues and higher number of co-authors) and analyze the citation distributions in our dataset, among others.",
+            "authors": [
+                "Steffen Eger",
+                "Christoph Leiter",
+                "Jonas Belouadi",
+                "Ran Zhang",
+                "Aida Kostikova",
+                "Daniil Larionov",
+                "Yanran Chen",
+                "Vivian Fresen"
+            ],
+            "year": 2023,
+            "citation_count": 5,
+            "influential_citation_count": 0,
+            "paper_id": "eb546a0b7883fbc9a41d8c7218888322fb5dc62d",
+            "url": "https://www.semanticscholar.org/paper/eb546a0b7883fbc9a41d8c7218888322fb5dc62d",
+            "pdf_url": "https://arxiv.org/pdf/2308.04889",
+            "publication_date": "2023-07-31T00:00:00",
+            "venue": "arXiv.org",
+            "publication_types": [
+                "JournalArticle"
+            ],
+            "external_ids": {
+                "DBLP": "journals/corr/abs-2308-04889",
+                "ArXiv": "2308.04889",
+                "DOI": "10.48550/arXiv.2308.04889",
+                "CorpusId": 260736045
+            },
+            "pdf_available": true,
+            "ranking_score": 0.5708,
+            "score_breakdown": {
+                "relevance": 0.5,
+                "recency": 0.73,
+                "citations": 0.2593,
+                "author_score": 0.6,
+                "pdf_available": 1.0,
+                "total": 0.5708
+            },
+            "rank": 9
+        },
+        {
+            "title": "Open Radio Access Network challenges for Next Generation Mobile Network",
+            "abstract": "Due to the tightly-coupled hardware and software architecture of existing RAN systems and their non-flexibility, disaggregation of software and hardware can bring many unprecedented opportunities regarding enabling the entrance of multiple small-scale infrastructure providers to enter the RAN market, which creates more competitive and innovative RAN ecosystem. Moreover, mobile network operators (MNOs) will also have the advantage of selecting the services according to their network requirements. Open Radio Access Network (O-RAN) builds a multi-vendor RAN ecosystem and utilizes openness and intelligence to address the complexity of network functionalities, increase development agility, and provide more cost-effective platforms due to softwarization and the avoidance of dedicated hardware. However, O-RAN faces many challenges, such as interoperability, convergence, and AI/ML management which still need to be addressed before its wide deployment. This paper surveys the existing issues in the Open RAN ecosystem and explores existing solutions.",
+            "authors": [
+                "Nischal Aryal",
+                "E. Bertin",
+                "N. Crespi"
+            ],
+            "year": 2023,
+            "citation_count": 17,
+            "influential_citation_count": 1,
+            "paper_id": "f7492353a08c05eb2e7cfd6710aa7a8d567f9990",
+            "url": "https://www.semanticscholar.org/paper/f7492353a08c05eb2e7cfd6710aa7a8d567f9990",
+            "pdf_url": "https://hal.science/hal-03967401/file/%5BICIN%5DORAN_Challenges_for_NGN.pdf",
+            "publication_date": "2023-03-06T00:00:00",
+            "venue": "Conference on Innovation in Clouds, Internet and Networks",
+            "publication_types": [
+                "JournalArticle",
+                "Conference",
+                "Review"
+            ],
+            "external_ids": {
+                "DBLP": "conf/icin/AryalBC23",
+                "DOI": "10.1109/ICIN56760.2023.10073507",
+                "CorpusId": 257667220
+            },
+            "pdf_available": true,
+            "ranking_score": 0.6156,
+            "score_breakdown": {
+                "relevance": 0.5,
+                "recency": 0.73,
+                "citations": 0.4184,
+                "author_score": 0.65,
+                "pdf_available": 1.0,
+                "total": 0.6156
+            },
+            "rank": 3
+        },
+        {
+            "title": "EXPLORA: AI/ML EXPLainability for the Open RAN",
+            "abstract": "The Open Radio Access Network (RAN) paradigm is transforming cellular networks into a system of disaggregated, virtualized, and software-based components. These self-optimize the network through programmable, closed-loop control, leveraging Artificial Intelligence (AI) and Machine Learning (ML) routines. In this context, Deep Reinforcement Learning (DRL) has shown great potential in addressing complex resource allocation problems. However, DRL-based solutions are inherently hard to explain, which hinders their deployment and use in practice. In this paper, we propose EXPLORA, a framework that provides explainability of DRL-based control solutions for the Open RAN ecosystem. EXPLORA synthesizes network-oriented explanations based on an attributed graph that produces a link between the actions taken by a DRL agent (i.e., the nodes of the graph) and the input state space (i.e., the attributes of each node). This novel approach allows EXPLORA to explain models by providing information on the wireless context in which the DRL agent operates. EXPLORA is also designed to be lightweight for real-time operation. We prototype EXPLORA and test it experimentally on an O-RAN-compliant near-real-time RIC deployed on the Colosseum wireless network emulator. We evaluate EXPLORA for agents trained for different purposes and showcase how it generates clear network-oriented explanations. We also show how explanations can be used to perform informative and targeted intent-based action steering and achieve median transmission bitrate improvements of 4% and tail improvements of 10%.",
+            "authors": [
+                "Claudio Fiandrino",
+                "Leonardo Bonati",
+                "Salvatore D’oro",
+                "Michele Polese",
+                "T. Melodia",
+                "Joerg Widmer"
+            ],
+            "year": 2023,
+            "citation_count": 34,
+            "influential_citation_count": 1,
+            "paper_id": "cc46815ca9873ae126a937977a890767549ddffd",
+            "url": "https://www.semanticscholar.org/paper/cc46815ca9873ae126a937977a890767549ddffd",
+            "pdf_url": "http://arxiv.org/pdf/2310.13667",
+            "publication_date": "2023-10-20T00:00:00",
+            "venue": "PACMNET",
+            "publication_types": [
+                "JournalArticle"
+            ],
+            "external_ids": {
+                "ArXiv": "2310.13667",
+                "DBLP": "journals/corr/abs-2310-13667",
+                "DOI": "10.1145/3629141",
+                "CorpusId": 264405751
+            },
+            "pdf_available": true,
+            "ranking_score": 0.6396,
+            "score_breakdown": {
+                "relevance": 0.5,
+                "recency": 0.73,
+                "citations": 0.5146,
+                "author_score": 0.65,
+                "pdf_available": 1.0,
+                "total": 0.6396
+            },
+            "rank": 2
+        },
+        {
+            "title": "Leakage and the Reproducibility Crisis in ML-based Science",
+            "abstract": "The use of machine learning (ML) methods for prediction and forecasting has become widespread across the quantitative sciences. However, there are many known methodological pitfalls, including data leakage, in ML-based science. In this paper, we systematically investigate reproducibility issues in ML-based science. We show that data leakage is indeed a widespread problem and has led to severe reproducibility failures. Specifically, through a survey of literature in research communities that adopted ML methods, we find 17 fields where errors have been found, collectively affecting 329 papers and in some cases leading to wildly overoptimistic conclusions. Based on our survey, we present a fine-grained taxonomy of 8 types of leakage that range from textbook errors to open research problems. We argue for fundamental methodological changes to ML-based science so that cases of leakage can be caught before publication. To that end, we propose model info sheets for reporting scientific claims based on ML models that would address all types of leakage identified in our survey. To investigate the impact of reproducibility errors and the efficacy of model info sheets, we undertake a reproducibility study in a field where complex ML models are believed to vastly outperform older statistical models such as Logistic Regression (LR): civil war prediction. We find that all papers claiming the superior performance of complex ML models compared to LR models fail to reproduce due to data leakage, and complex ML models don't perform substantively better than decades-old LR models. While none of these errors could have been caught by reading the papers, model info sheets would enable the detection of leakage in each case.",
+            "authors": [
+                "Sayash Kapoor",
+                "Arvind Narayanan"
+            ],
+            "year": 2022,
+            "citation_count": 208,
+            "influential_citation_count": 12,
+            "paper_id": "8ceb0fc9197e4b3225f13eeda45b37f51cdfea3b",
+            "url": "https://www.semanticscholar.org/paper/8ceb0fc9197e4b3225f13eeda45b37f51cdfea3b",
+            "pdf_url": "http://arxiv.org/pdf/2207.07048",
+            "publication_date": "2022-07-14T00:00:00",
+            "venue": "arXiv.org",
+            "publication_types": [
+                "JournalArticle",
+                "Review"
+            ],
+            "external_ids": {
+                "ArXiv": "2207.07048",
+                "DBLP": "journals/corr/abs-2207-07048",
+                "DOI": "10.48550/arXiv.2207.07048",
+                "CorpusId": 250526411
+            },
+            "pdf_available": true,
+            "ranking_score": 0.7113,
+            "score_breakdown": {
+                "relevance": 0.5,
+                "recency": 0.64,
+                "citations": 0.7733,
+                "author_score": 0.9,
+                "pdf_available": 1.0,
+                "total": 0.7113
+            },
+            "rank": 1
+        },
+        {
+            "title": "Prediction of Acute Kidney Injury in the Intensive Care Unit: Preliminary Findings in a European Open Access Database",
+            "abstract": "Acute kidney injury (AKI) is a common complication in critically ill patients and is associated with long-term complications and an increased mortality. This work presents preliminary findings from the first freely available European intensive care database released by Amsterdam UMC. A machine learning (ML) model was developed to predict AKI in the intensive care unit 12 hours before the actual event. Main features of the model included medications and hemodynamic parameters. Our models perform with an accuracy of 81.8% on moderate to severe AKI and 79.8% on all AKI patients. Those results can compete with models reported in the literature and introduce an ML model for AKI based on European patient data.",
+            "authors": [
+                "Michael Fujarski",
+                "C. Porschen",
+                "Lucas Plagwitz",
+                "Alexander Brenner",
+                "N. Ghoreishi",
+                "P. Thoral",
+                "H. D. Grooth",
+                "Paul W. G. Elbers",
+                "R. Weiss",
+                "M. Meersch",
+                "A. Zarbock",
+                "Thilo Caspar von Groote",
+                "Julian Varghese"
+            ],
+            "year": 2022,
+            "citation_count": 3,
+            "influential_citation_count": 0,
+            "paper_id": "59166f780151b163be45a5353283ec65bbd52e6b",
+            "url": "https://www.semanticscholar.org/paper/59166f780151b163be45a5353283ec65bbd52e6b",
+            "pdf_url": "https://ebooks.iospress.nl/pdf/doi/10.3233/SHTI220419",
+            "publication_date": "2022-05-25T00:00:00",
+            "venue": "Medical Informatics Europe",
+            "publication_types": [
+                "JournalArticle"
+            ],
+            "external_ids": {
+                "DBLP": "conf/mie/FujarskiPPBGTGE22",
+                "DOI": "10.3233/SHTI220419",
+                "CorpusId": 249044090,
+                "PubMed": "35612039"
+            },
+            "pdf_available": true,
+            "ranking_score": 0.5382,
+            "score_breakdown": {
+                "relevance": 0.5,
+                "recency": 0.64,
+                "citations": 0.2007,
+                "author_score": 0.6,
+                "pdf_available": 1.0,
+                "total": 0.5382
+            },
+            "rank": 13
+        },
+        {
+            "title": "Integration of Machine Learning and Open Access Geospatial Data for Land Cover Mapping",
+            "abstract": "In-time and accurate monitoring of land cover and land use are essential tools for countries to achieve sustainable food production. However, many developing countries are struggling to efficiently monitor land resources due to the lack of financial support and limited access to adequate technology. This study aims at offering a solution to fill in such a gap in developing countries, by developing a land cover solution that is free of costs. A fully automated framework for land cover mapping was developed using 10-m resolution open access satellite images and machine learning (ML) techniques for the African country of Lesotho. Sentinel-2 satellite images were accessed through Google Earth Engine (GEE) for initial processing and feature extraction at a national level. Also, Food and Agriculture Organization’s land cover of Lesotho (FAO LCL) data were used to train a support vector machine (SVM) and bagged trees (BT) classifiers. SVM successfully classified urban and agricultural lands with 62 and 67% accuracy, respectively. Also, BT could classify the two categories with 81 and 65% accuracy, correspondingly. The trained models could provide precise LC maps in minutes or hours. they can also be utilized as a viable solution for developing countries as an alternative to traditional geographic information system (GIS) methods, which are often labor intensive, require acquisition of very high-resolution commercial satellite imagery, time consuming and call for high budgets.",
+            "authors": [
+                "Mohammad Mardani",
+                "Hossein Mardani",
+                "L. D. Simone",
+                "Samuel Varas",
+                "Naoki Kita",
+                "Takafumi Saito"
+            ],
+            "year": 2019,
+            "citation_count": 25,
+            "influential_citation_count": 0,
+            "paper_id": "4f28c89a25280f9326e448ab915258d2258fa3fd",
+            "url": "https://www.semanticscholar.org/paper/4f28c89a25280f9326e448ab915258d2258fa3fd",
+            "pdf_url": "https://www.mdpi.com/2072-4292/11/16/1907/pdf?version=1565864265",
+            "publication_date": "2019-08-15T00:00:00",
+            "venue": "Remote Sensing",
+            "publication_types": [
+                "JournalArticle"
+            ],
+            "external_ids": {
+                "DBLP": "journals/remotesensing/MardaniMSVKS19",
+                "MAG": "2967386676",
+                "DOI": "10.3390/RS11161907",
+                "CorpusId": 201599923
+            },
+            "pdf_available": true,
+            "ranking_score": 0.5519,
+            "score_breakdown": {
+                "relevance": 0.5,
+                "recency": 0.37,
+                "citations": 0.4716,
+                "author_score": 0.6,
+                "pdf_available": 1.0,
+                "total": 0.5519
+            },
+            "rank": 11
+        },
+        {
+            "title": "An open access tool for exploring machine learning model choice for battery life cycle prediction",
+            "abstract": "Early and accurate battery lifetime predictions could accelerate battery R&D and product development timelines by providing insights into performance after only a few days or weeks of testing rather than waiting months to reach degradation thresholds. However, most machine learning (ML) models are developed using a single dataset, leaving unanswered questions about the broader applicability and potential impact of such models for other battery chemistries or cycling conditions. In this work, we take advantage of the open-access cycling performance data within the recently released Voltaiq Community to determine the extensibility of a highly cited feature-based linear ML model used for battery lifetime prediction. We find that the model is unable to extrapolate to different datasets, with severe model overfitting resulting in unphysical lifetime predictions of much of the unseen data. We further identify that the features engineered for this model are likely specific to the degradation mode for the original lithium iron phosphate (LFP) fast-charge dataset and are unable to capture the lifetime behavior of other cathode chemistries and cycling protocols. We provide an open access widget-based Jupyter Notebook script that can be used to explore model training and lifetime prediction on data within the Voltaiq Community platform. This work motivates the importance of using larger and more diverse datasets to identify ML model boundaries and limitations, and suggests training on larger and diverse datasets is required to develop data features that can predict a broader set of failure modes.",
+            "authors": [
+                "Nicole S. Schauser",
+                "Christian Lininger",
+                "E. Leland",
+                "Tal Z. Sholklapper"
+            ],
+            "year": 2022,
+            "citation_count": 6,
+            "influential_citation_count": 0,
+            "paper_id": "7a0081d6895fc12d81247a16c003bb9555bf5060",
+            "url": "https://www.semanticscholar.org/paper/7a0081d6895fc12d81247a16c003bb9555bf5060",
+            "pdf_url": "https://www.frontiersin.org/articles/10.3389/fenrg.2022.1058999/pdf",
+            "publication_date": "2022-11-09T00:00:00",
+            "venue": "Frontiers in Energy Research",
+            "publication_types": null,
+            "external_ids": {
+                "DOI": "10.3389/fenrg.2022.1058999",
+                "CorpusId": 253425853
+            },
+            "pdf_available": true,
+            "ranking_score": 0.5584,
+            "score_breakdown": {
+                "relevance": 0.5,
+                "recency": 0.64,
+                "citations": 0.2817,
+                "author_score": 0.6,
+                "pdf_available": 1.0,
+                "total": 0.5584
+            },
+            "rank": 10
+        },
+        {
+            "title": "A low cost and open access system for rapid synthesis of large volumes of gold and silver nanoparticles",
+            "abstract": "Rapid synthesis of nanomaterials in scalable quantities is critical for accelerating the discovery and commercial translation of nanoscale-based technologies. The synthesis of metal nanogold and silver in volumes larger than 100 mL is not automatized and might require of the use of harsh conditions that in most cases is detrimental for the production of nanoparticles with reproducible size distributions. In this work, we present the development and optimization of an open-access low-cost NanoParticle Flow Synthesis System (NPFloSS) that allows for the rapid preparation of volumes of up to 1 L of gold and silver nanoparticle aqueous solutions.",
+            "authors": [
+                "A. Ross",
+                "Marcelo Muñoz",
+                "B. Rotstein",
+                "E. Suuronen",
+                "E. Alarcon"
+            ],
+            "year": 2021,
+            "citation_count": 19,
+            "influential_citation_count": 1,
+            "paper_id": "e18fe6942a00cecf06d604c5d430fd83b903db70",
+            "url": "https://www.semanticscholar.org/paper/e18fe6942a00cecf06d604c5d430fd83b903db70",
+            "pdf_url": "https://www.nature.com/articles/s41598-021-84896-1.pdf",
+            "publication_date": "2021-03-08T00:00:00",
+            "venue": "Scientific Reports",
+            "publication_types": [
+                "JournalArticle"
+            ],
+            "external_ids": {
+                "PubMedCentral": "7940392",
+                "DOI": "10.1038/s41598-021-84896-1",
+                "CorpusId": 232160022,
+                "PubMed": "33686164"
+            },
+            "pdf_available": true,
+            "ranking_score": 0.5834,
+            "score_breakdown": {
+                "relevance": 0.5,
+                "recency": 0.55,
+                "citations": 0.4336,
+                "author_score": 0.65,
+                "pdf_available": 1.0,
+                "total": 0.5834
+            },
+            "rank": 8
+        },
+        {
+            "title": "Comparing Open-Access Database and Traditional Intensive Care Studies Using Machine Learning: Bibliometric Analysis Study",
+            "abstract": "Background Intensive care research has predominantly relied on conventional methods like randomized controlled trials. However, the increasing popularity of open-access, free databases in the past decade has opened new avenues for research, offering fresh insights. Leveraging machine learning (ML) techniques enables the analysis of trends in a vast number of studies. Objective This study aims to conduct a comprehensive bibliometric analysis using ML to compare trends and research topics in traditional intensive care unit (ICU) studies and those done with open-access databases (OADs). Methods We used ML for the analysis of publications in the Web of Science database in this study. Articles were categorized into “OAD” and “traditional intensive care” (TIC) studies. OAD studies were included in the Medical Information Mart for Intensive Care (MIMIC), eICU Collaborative Research Database (eICU-CRD), Amsterdam University Medical Centers Database (AmsterdamUMCdb), High Time Resolution ICU Dataset (HiRID), and Pediatric Intensive Care database. TIC studies included all other intensive care studies. Uniform manifold approximation and projection was used to visualize the corpus distribution. The BERTopic technique was used to generate 30 topic-unique identification numbers and to categorize topics into 22 topic families. Results A total of 227,893 records were extracted. After exclusions, 145,426 articles were identified as TIC and 1301 articles as OAD studies. TIC studies experienced exponential growth over the last 2 decades, culminating in a peak of 16,378 articles in 2021, while OAD studies demonstrated a consistent upsurge since 2018. Sepsis, ventilation-related research, and pediatric intensive care were the most frequently discussed topics. TIC studies exhibited broader coverage than OAD studies, suggesting a more extensive research scope. Conclusions This study analyzed ICU research, providing valuable insights from a large number of publications. OAD studies complement TIC studies, focusing on predictive modeling, while TIC studies capture essential qualitative information. Integrating both approaches in a complementary manner is the future direction for ICU research. Additionally, natural language processing techniques offer a transformative alternative for literature review and bibliometric analysis.",
+            "authors": [
+                "Yuhe Ke",
+                "Rui Yang",
+                "Nan Liu"
+            ],
+            "year": 2023,
+            "citation_count": 8,
+            "influential_citation_count": 0,
+            "paper_id": "79352f8c1c67e637c40633e0526afdb9b726a361",
+            "url": "https://www.semanticscholar.org/paper/79352f8c1c67e637c40633e0526afdb9b726a361",
+            "pdf_url": "https://doi.org/10.2196/48330",
+            "publication_date": "2023-04-19T00:00:00",
+            "venue": "Journal of Medical Internet Research",
+            "publication_types": [
+                "JournalArticle",
+                "Review"
+            ],
+            "external_ids": {
+                "PubMedCentral": "11063894",
+                "DOI": "10.2196/48330",
+                "CorpusId": 266993736,
+                "PubMed": "38630522"
+            },
+            "pdf_available": true,
+            "ranking_score": 0.5855,
+            "score_breakdown": {
+                "relevance": 0.5,
+                "recency": 0.73,
+                "citations": 0.318,
+                "author_score": 0.6,
+                "pdf_available": 1.0,
+                "total": 0.5855
+            },
+            "rank": 7
+        },
+        {
+            "title": "Surgical Site Infections Are Associated With Higher Blood Loss and Open Access in General Thoracic Practice",
+            "abstract": "Background: Surgical site infections (SSIs) are the most costly and second most frequent healthcare-associated infections in the Western world. They are responsible for higher postoperative mortality and morbidity rates and longer hospital stays. The aim of this study is to analyze which factors are associated with SSI in a modern general thoracic practice. Methods: Data were collected from our department's quality database. Consecutive patients operated between January 2014 and December 2018 were included in this retrospective study. Results: A total of 2430 procedures were included. SSIs were reported in 37 cases (1.5%). The majority of operations were video-assisted (64.6%). We observed a shift toward video-assisted thoracic surgery in the subgroup of anatomical resections during the study period (2014: 26.7%, 2018: 69.3%). The multivariate regression analysis showed that blood loss >100 ml (p = 0.029, HR 2.70) and open surgery (p = 0.032, HR 2.37) are independent risk factors for SSI. The latter was higher in open surgery than in video-assisted thoracic procedures (p < 0.001). In the subgroup of anatomical resection, we found the same correlation (p = 0.043). SSIs are also associated with significantly longer mean hospital stays (17.7 vs. 7.8 days, p < 0.001). Conclusion: As SSIs represent higher postoperative morbidity and costs, efforts should be made to maintain their rate as low as possible. In terms of prevention of SSIs, video-assisted thoracic surgery should be favored over open surgery whenever possible.",
+            "authors": [
+                "P. Aeschbacher",
+                "T. Nguyen",
+                "P. Dorn",
+                "G. Kocher",
+                "J. Lutz"
+            ],
+            "year": 2021,
+            "citation_count": 21,
+            "influential_citation_count": 1,
+            "paper_id": "ed8b22012c606ecd20bd6e5e9e1f9188ce33c17c",
+            "url": "https://www.semanticscholar.org/paper/ed8b22012c606ecd20bd6e5e9e1f9188ce33c17c",
+            "pdf_url": "https://www.frontiersin.org/articles/10.3389/fsurg.2021.656249/pdf",
+            "publication_date": "2021-06-25T00:00:00",
+            "venue": "Frontiers in Surgery",
+            "publication_types": [
+                "JournalArticle"
+            ],
+            "external_ids": {
+                "PubMedCentral": "8267000",
+                "DOI": "10.3389/fsurg.2021.656249",
+                "CorpusId": 235629055,
+                "PubMed": "34250005"
+            },
+            "pdf_available": true,
+            "ranking_score": 0.5868,
+            "score_breakdown": {
+                "relevance": 0.5,
+                "recency": 0.55,
+                "citations": 0.4474,
+                "author_score": 0.65,
+                "pdf_available": 1.0,
+                "total": 0.5868
+            },
+            "rank": 6
+        },
+        {
+            "title": "With super SDMs (machine learning, open access big data, and the cloud) towards more holistic global squirrel hotspots and coldspots",
+            "abstract": "Species-habitat associations are correlative, can be quantified, and used for powerful inference. Nowadays, Species Distribution Models (SDMs) play a big role, e.g. using Machine Learning and AI algorithms, but their best-available technical opportunities remain still not used for their potential e.g. in the policy sector. Here we present Super SDMs that invoke ML, OA Big Data, and the Cloud with a workflow for the best-possible inference for the 300 + global squirrel species. Such global Big Data models are especially important for the many marginalized squirrel species and the high number of endangered and data-deficient species in the world, specifically in tropical regions. While our work shows common issues with SDMs and the maxent algorithm (‘Shallow Learning'), here we present a multi-species Big Data SDM template for subsequent ensemble models and generic progress to tackle global species hotspot and coldspot assessments for a more inclusive and holistic inference.",
+            "authors": [
+                "M. Steiner",
+                "F. Huettmann",
+                "N. Bryans",
+                "B. Barker"
+            ],
+            "year": 2024,
+            "citation_count": 7,
+            "influential_citation_count": 0,
+            "paper_id": "ad024d8b987c821f2f1a4ea7484a977651baffd5",
+            "url": "https://www.semanticscholar.org/paper/ad024d8b987c821f2f1a4ea7484a977651baffd5",
+            "pdf_url": "https://doi.org/10.1038/s41598-024-55173-8",
+            "publication_date": "2024-03-03T00:00:00",
+            "venue": "Scientific Reports",
+            "publication_types": [
+                "JournalArticle"
+            ],
+            "external_ids": {
+                "PubMedCentral": "10909860",
+                "DOI": "10.1038/s41598-024-55173-8",
+                "CorpusId": 268229407,
+                "PubMed": "38433273"
+            },
+            "pdf_available": true,
+            "ranking_score": 0.5992,
+            "score_breakdown": {
+                "relevance": 0.5,
+                "recency": 0.82,
+                "citations": 0.301,
+                "author_score": 0.6,
+                "pdf_available": 1.0,
+                "total": 0.5992
+            },
+            "rank": 5
+        },
+        {
+            "title": "Mapping human security strategies to sustainable development goals: a machine learning approach",
+            "abstract": "This paper introduces a machine learning (ML) based approach for integrating Human Security (HS) and Sustainable Development Goals (SDGs). Originating in the 1990s, HS focuses on strategic, people-centric interventions for ensuring comprehensive welfare and resilience. It closely aligns with the SDGs, together forming the foundation for global sustainable development initiatives. Our methodology involves a structured analysis of the relationship between 44 HS reports and the SDGs using advanced text analytics and machine learning methods, each report was evaluated based on its thematic relevance to HS aspects and SDG goals and sub-targets using a keyword-based matching approach. The data retrieved from the HS-related reports was transformed into a numerical format using the Term Frequency-Inverse Document Frequency (TF-IDF) method and classified through the Random Forest Classifier. Advanced models were utilized for exploration, namely BERT (Devlin et al. in Polit Sci, 2018) DistilBERT (Sanh et al. in ArXiv preprint arXiv: 1910.01108, 2019), and ELECTRA (Clark et al. in Polit Sci, 2020). This process contributed to the development of a web-based SDG mapping tool, specifically tailored for elaborating on the HS-SDG nexus. enabling the analysis of 13 new reports and their connections to the SDGs. This web application provides a streamlined interface for analyzing documents in PDF form and determining their relevance to the SDGs, allowing users to upload PDF files via an HTML form. Following expert consultation, our results outperform currently available similar online tools and assist in establishing strong links between the reports and global objectives, offering a nuanced understanding of the interplay between HS and sustainable development. This research provides a scalable framework to explore the relationship between HS and the global sustainability agenda, offering a practical, efficient resource for scholars and policymakers.",
+            "authors": [
+                "Phoebe Koundouri",
+                "Panagiotis-Stavros Aslanidis",
+                "Konstantinos Dellis",
+                "Angelos Plataniotis",
+                "Georgios Feretzakis"
+            ],
+            "year": 2025,
+            "citation_count": 5,
+            "influential_citation_count": 0,
+            "paper_id": "e19185a32309c7989dd6c5f37a91ac645890ec50",
+            "url": "https://www.semanticscholar.org/paper/e19185a32309c7989dd6c5f37a91ac645890ec50",
+            "pdf_url": "https://doi.org/10.1007/s43621-025-00883-w",
+            "publication_date": "2025-02-13T00:00:00",
+            "venue": "Discover Sustainability",
+            "publication_types": [
+                "JournalArticle"
+            ],
+            "external_ids": {
+                "DOI": "10.1007/s43621-025-00883-w",
+                "CorpusId": 276363389
+            },
+            "pdf_available": true,
+            "ranking_score": 0.6068,
+            "score_breakdown": {
+                "relevance": 0.5,
+                "recency": 0.91,
+                "citations": 0.2593,
+                "author_score": 0.6,
+                "pdf_available": 1.0,
+                "total": 0.6068
+            },
+            "rank": 4
+        }
+    ]
+}
